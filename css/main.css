@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Gaurav: ledger (bahi-khata) portfolio
-   World: madder-red cloth binding, chalk-white ruled leaf, blue-black ink,
-   red ink for structure. One unit rules everything: --rl, the ledger line.
-   ========================================================================== */
-
 @font-face {
   font-family: 'Archivo';
   font-style: normal;
@@ -120,16 +114,16 @@
 }
 
 :root {
-  /* cloth */
+
   --cloth: #7b1a1f;
   --cloth-deep: #571014;
   --cloth-tab: #962329;
   --thread: #ece6d6;
-  /* leaf */
+
   --leaf: #e8ebe4;
   --leaf-deep: #dde1d8;
   --rule: rgb(38 66 118 / 0.2);
-  /* ink */
+
   --ink: #11172a;
   --ink-2: #3a4256;
   --red: #a3221b;
@@ -138,8 +132,8 @@
   --display: 'Archivo', 'Hind Vadodara', system-ui, sans-serif;
   --text: 'Hind Vadodara', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --rl: 1.875rem;               /* one ledger line */
-  --gutter: 7.5rem;             /* left margin zone, holds the double red rule */
+  --rl: 1.875rem;
+  --gutter: 7.5rem;
   --spine: 4.5rem;
   --tabs: 4.5rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -161,7 +155,7 @@ body {
   font: 400 1.0625rem/var(--rl) var(--text);
   color: var(--ink);
   background-color: var(--cloth);
-  /* woven cloth: a 4px plain-weave tile */
+
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 0h2v2H0z' fill='%23000' fill-opacity='.22'/%3E%3Cpath d='M2 2h2v2H2z' fill='%23fff' fill-opacity='.09'/%3E%3C/svg%3E");
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -185,10 +179,8 @@ a { color: inherit; }
 }
 .skip:focus { top: 1rem; }
 
-/* gujarati inline */
 [lang="gu"] { font-family: var(--text); }
 
-/* ---------- shell ---------- */
 .shell {
   max-width: 1500px;
   margin-inline: auto;
@@ -198,7 +190,6 @@ a { color: inherit; }
   align-items: start;
 }
 
-/* stitched spine */
 .spine {
   grid-column: 1; grid-row: 1;
   position: sticky; top: 0; height: 100vh;
@@ -216,21 +207,20 @@ a { color: inherit; }
   background: var(--cloth); padding: 1rem 0.35rem;
 }
 
-/* ---------- the leaf ---------- */
 .leaf {
   grid-column: 2; grid-row: 1;
   position: relative;
   padding: calc(var(--rl) * 1) 2.5rem calc(var(--rl) * 2) var(--gutter);
   background-color: var(--leaf);
   background-image:
-    /* double red margin */
+
     linear-gradient(90deg,
       transparent calc(var(--gutter) - 0.75rem),
       var(--red) calc(var(--gutter) - 0.75rem) calc(var(--gutter) - 0.6875rem),
       transparent calc(var(--gutter) - 0.6875rem) calc(var(--gutter) - 0.3125rem),
       var(--red) calc(var(--gutter) - 0.3125rem) calc(var(--gutter) - 0.25rem),
       transparent calc(var(--gutter) - 0.25rem)),
-    /* ink-blue ledger rules: one rule per line unit */
+
     linear-gradient(to bottom, transparent calc(var(--rl) - 1px), var(--rule) calc(var(--rl) - 1px));
   background-size: 100% 100%, 100% var(--rl);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 14px 40px rgb(0 0 0 / 0.4);
@@ -239,7 +229,6 @@ a { color: inherit; }
 .page { padding-block: 0; }
 .page + .page { margin-top: calc(var(--rl) * 3); }
 
-/* ---------- thumb index (nav) ---------- */
 .index {
   grid-column: 3; grid-row: 1;
   position: sticky; top: 0; height: 100vh;
@@ -269,7 +258,6 @@ a { color: inherit; }
   transform: translateX(-1px);
 }
 
-/* ---------- type ---------- */
 .display, h1, h2 {
   font-family: var(--display);
   font-weight: 800;
@@ -280,7 +268,7 @@ a { color: inherit; }
   color: var(--ink);
 }
 h1 {
-  /* caps are 0.7em tall: 8rem = three ledger lines, 5rem = two on phones */
+
   font-size: 8rem;
   line-height: calc(var(--rl) * 4);
   color: var(--red);
@@ -304,7 +292,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 }
 .red { color: var(--red); }
 
-/* page head: title + folio on one ruled band */
 .page-head {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
   box-shadow: inset 0 -2px 0 var(--red);
@@ -321,19 +308,17 @@ p { text-wrap: pretty; max-width: 62ch; }
   text-transform: none; letter-spacing: 0; color: var(--ink-2);
 }
 
-/* ---------- folio header (very top of the leaf) ---------- */
 .topline {
   display: flex; justify-content: space-between; gap: 1rem;
   box-shadow: inset 0 -1px 0 var(--red);
 }
 .topline span { font: 600 0.75rem/var(--rl) var(--display); font-stretch: 100%; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 
-/* name band: GAURAV + ગૌરવ share a baseline that sits on a ledger rule */
 .name { position: relative; margin-bottom: var(--rl); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 2rem; margin-top: var(--rl); }
 .name-line {
   display: flex; align-items: baseline; column-gap: 1.5rem; flex-wrap: wrap;
   position: relative;
-  top: calc(var(--rl) - 8rem * 0.328);               /* baseline of caps lands on a rule */
+  top: calc(var(--rl) - 8rem * 0.328);
 }
 .gu-name { font: 700 4rem/calc(var(--rl) * 2) var(--text); color: var(--ink); }
 .name-side { flex-basis: 100%; text-align: left; }
@@ -343,7 +328,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 }
 .where { font: 600 1.5rem/var(--rl) var(--text); color: var(--ink-2); }
 
-/* folio numerals live in the ledger margin */
 .margin-no {
   position: absolute; right: 100%; margin-right: 1.5rem; top: 0;
   font: 800 3.5rem/calc(var(--rl) * 2) var(--display); font-stretch: 68%;
@@ -354,7 +338,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 .page-head, .account-head { position: relative; }
 .account-head .margin-no { line-height: calc(var(--rl) * 1); font-size: 3rem; }
 
-/* ---------- entries (ruled table) ---------- */
 .entries {
   width: 100%; border-collapse: collapse; margin-top: var(--rl);
 }
@@ -391,11 +374,10 @@ p { text-wrap: pretty; max-width: 62ch; }
 .entries tr.total td { box-shadow: inset 0 1px 0 var(--red); }
 .entries tr.last td { box-shadow: inset 0 -1px 0 var(--red), inset 0 -3px 0 var(--leaf), inset 0 -4px 0 var(--red); }
 .entries tr.total td.double { box-shadow: inset 0 1px 0 var(--red), inset 0 -1px 0 var(--red), inset 0 -3px 0 var(--leaf), inset 0 -4px 0 var(--red); }
-/* double underline from stacked inset shadows: no layout height, no background colour */
+
 .double, .balance { box-shadow: inset 0 -1px 0 var(--red), inset 0 -3px 0 var(--leaf), inset 0 -4px 0 var(--red); }
 .balance { box-shadow: inset 0 1px 0 var(--red), inset 0 -1px 0 var(--red), inset 0 -3px 0 var(--leaf), inset 0 -4px 0 var(--red); }
 
-/* folio cross-reference link */
 a.folio {
   display: flex; align-items: center; justify-content: center;
   width: 2.75rem; margin-inline: auto;
@@ -418,14 +400,13 @@ a.folio:hover, a.folio:focus-visible {
 .account:target { animation: flash 1.8s ease-out; }
 @keyframes flash { from { background: var(--red-soft); } to { background: transparent; } }
 
-/* ---------- action ---------- */
 .action-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; row-gap: 0; margin-top: var(--rl); min-height: calc(var(--rl) * 3); }
 .action-row .btn, .action-row .direct { margin-block: calc((var(--rl) * 2 - 2.75rem) / 2); }
 .action-row .note { flex-basis: 100%; max-width: 62ch; margin-top: 0; }
 .direct { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .direct:hover { color: var(--red); }
 .direct[hidden] { display: none; }
-/* first viewport ends on the action row: opening page fills the screen in whole ledger lines */
+
 #opening { display: flex; flex-direction: column; min-height: calc(100svh - var(--rl)); }
 @supports (height: round(down, 100px, 10px)) {
   #opening { min-height: round(down, calc(100svh - var(--rl)), var(--rl)); }
@@ -449,7 +430,6 @@ a.folio:hover, a.folio:focus-visible {
 .note strong { color: var(--ink); font-weight: 700; }
 .lede { color: var(--ink-2); max-width: 60ch; }
 
-/* ---------- accounts (T-accounts) ---------- */
 .account { margin-top: calc(var(--rl) * 2); position: relative; padding-bottom: 0; }
 .account + .account { margin-top: calc(var(--rl) * 3); }
 .account-head { display: flex; gap: 1rem; justify-content: space-between; align-items: flex-end; }
@@ -487,12 +467,9 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 .legend li { display: flex; gap: 0.75rem; }
 .legend b { font: 800 1.125rem/var(--rl) var(--display); font-stretch: 80%; color: var(--red); min-width: 1.25rem; }
 
-/* ---------- trial balance ---------- */
-/* rows are one line tall: keep link hit areas from overlapping */
 .trial a.folio { min-height: var(--rl); margin-block: 0; }
 .trial .c-name { width: 11rem; font-weight: 700; }
 
-/* ---------- open an account (form) ---------- */
 .form { margin-top: var(--rl); display: grid; gap: 0; }
 .field { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; box-shadow: inset 0 -1px 0 var(--red-soft); }
 .field > label, .field > .lab { font: 700 0.75rem/var(--rl) var(--display); font-stretch: 100%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); padding: 0; }
@@ -524,12 +501,10 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 
 .carry { max-width: none; margin-top: calc(var(--rl) * 2); text-align: right; font: 700 0.75rem/var(--rl) var(--display); font-stretch: 100%; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); box-shadow: inset 0 1px 0 var(--red), inset 0 3px 0 var(--leaf), inset 0 4px 0 var(--red); }
 
-/* ---------- cloth footer ---------- */
 .cloth-foot { color: var(--thread); max-width: 1500px; margin-inline: auto; padding: calc(var(--rl) * 2) calc(var(--tabs) + 2.5rem) calc(var(--rl) * 3) calc(var(--spine) + var(--gutter)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: 0.9375rem; line-height: var(--rl); }
 .cloth-foot p { max-width: 48ch; }
 .cloth-foot a { text-underline-offset: 4px; }
 
-/* ---------- posting motion: one grammar ---------- */
 .js [data-post] { opacity: 0; transform: translateY(6px); }
 .js [data-post].is-in {
   opacity: 1; transform: none;
@@ -538,7 +513,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 .js tr[data-post]::after { transform: scaleX(0); }
 .js tr[data-post].is-in::after { transform: scaleX(1); transition: transform 0.7s var(--ease) calc(var(--d, 0) * 1ms); }
 
-/* phone cloth bar (hidden until <=820) */
 .m-bar {
   display: none; justify-content: space-between; align-items: center;
   height: 2.75rem; padding-inline: 1rem;
@@ -555,7 +529,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
   .index a, .btn, a.folio, .btn svg { transition: none; }
 }
 
-/* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   :root { --gutter: 5rem; --spine: 3rem; --tabs: 3.25rem; }
   .index a { min-width: 2.75rem; padding-inline: 0.4rem; }
@@ -569,7 +542,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
   .spine { padding: 0; }
   .leaf { padding-right: 1.25rem; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); }
 
-  /* index becomes a bottom strip */
   .index {
     position: fixed; inset: auto 0 0 0; top: auto; height: auto; margin: 0; grid-column: auto; z-index: 20;
     background: var(--cloth-deep); border-top: 1px solid rgb(236 230 214 / 0.3);
@@ -612,7 +584,7 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 }
 
 @media (max-width: 640px) {
-  /* the ruled columns stay; they just get narrower. Years fold into the particulars line. */
+
   .entries th .gu { display: none; }
   .entries th { height: var(--rl); padding-inline: 0.5rem; letter-spacing: 0.06em; }
   .entries td { padding-inline: 0.5rem; }

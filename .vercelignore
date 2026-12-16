@@ -1,4 +1,3 @@
-# Never deploy docs, local PDFs, or tooling to Vercel
 *.pdf
 README.md
 DESIGN.md

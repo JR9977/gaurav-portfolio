@@ -1,4 +1,3 @@
-# OS & Editor
 .DS_Store
 Thumbs.db
 *.swp
@@ -6,18 +5,11 @@ Thumbs.db
 *~
 .vscode/
 .idea/
-
-# Deployment & Dependencies
 .vercel
 node_modules/
-
-# Local AI / Design Session Tooling
 .impeccable/
 .opencode/
 .env*
-
-# Private / Source Documents & Pre-launch Notes (keep locally, never publish)
 *.pdf
 PLACEHOLDERS.md
 PRODUCT.md
-

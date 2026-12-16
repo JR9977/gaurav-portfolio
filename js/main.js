@@ -1,4 +1,3 @@
-/* Gaurav Ghoghari portfolio — vanilla JS, zero dependencies. */
 (() => {
   'use strict';
 
@@ -14,7 +13,6 @@
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
     /[?&]static\b/.test(location.search);
 
-  /* Populate opening entry with local calendar date. */
   const todayEl = $('#today');
   if (todayEl) {
     const now = new Date();
@@ -29,7 +27,6 @@
     });
   }
 
-  /* Reveal ledger rows once fonts are ready, with a fallback timeout so content never stays hidden. */
   const posts = $$('[data-post]');
   if (reducedMotion || !('IntersectionObserver' in window)) {
     posts.forEach(el => el.classList.add('is-in'));
@@ -48,7 +45,6 @@
     setTimeout(() => posts.forEach(el => el.classList.add('is-in')), 4000);
   }
 
-  /* Highlight active section tab in the thumb index. */
   const tabs = $$('.index a');
   const sections = tabs.map(a => $(a.getAttribute('href'))).filter(Boolean);
   const setCurrentTab = id => tabs.forEach(a => {
@@ -68,7 +64,6 @@
   }
   setCurrentTab('opening');
 
-  /* Highlight target account when hovering or focusing a folio reference. */
   $$('a.folio[data-ref]').forEach(link => {
     const toggleHighlight = active => () => {
       const target = document.getElementById(link.dataset.ref);
@@ -80,7 +75,6 @@
     link.addEventListener('blur', toggleHighlight(false));
   });
 
-  /* Numeric keys 1-7 jump directly to the corresponding folio. */
   const folioMap = {
     '1': 'opening',
     '2': 'journal',
@@ -100,7 +94,6 @@
     history.replaceState(null, '', `#${id}`);
   });
 
-  /* Contact form: compose mailto, clipboard copy, or WhatsApp message. */
   const form = $('#entry');
   const statusEl = $('#status');
   const say = msg => { if (statusEl) statusEl.textContent = msg; };
@@ -193,7 +186,6 @@ Reply to: ${fields.reply.value.trim()}`;
     }
   }
 
-  /* Sync direct contact links from CONFIG. */
   const heroEmail = $('#hero-email');
   if (heroEmail) {
     heroEmail.href = `mailto:${CONFIG.email}`;
