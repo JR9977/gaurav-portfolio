@@ -178,8 +178,23 @@
     '7': 'open-account'
   };
 
+  const skillFilterBtns = $$('[data-skill-filter]');
+  const skillGroups = $$('.skill-group');
+  const toggleAllSkillsBtn = $('#toggle-all-skills');
+
+  const isDetailsOpen = d => d._targetOpen ?? d.classList.contains('is-open');
+
+  const syncExpandAllBtn = () => {
+    if (!toggleAllSkillsBtn) return;
+    const visible = skillGroups.filter(g => !g.hidden);
+    const allOpen = visible.length > 0 && visible.every(isDetailsOpen);
+    toggleAllSkillsBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    toggleAllSkillsBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  };
+
   const setDetailsOpen = (details, open, onDone) => {
     clearTimeout(details._closeTimer);
+    details._targetOpen = open;
     if (open) {
       details.open = true;
       if (isInstant()) {
@@ -187,10 +202,11 @@
         if (onDone) onDone();
         return;
       }
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        details.classList.add('is-open');
-        if (onDone) onDone();
-      }));
+      if (onDone) onDone();
+      void details.offsetHeight;
+      requestAnimationFrame(() => {
+        if (details._targetOpen) details.classList.add('is-open');
+      });
       return;
     }
     details.classList.remove('is-open');
@@ -202,7 +218,7 @@
     const panel = $('.detail-panel', details);
     const finish = () => {
       clearTimeout(details._closeTimer);
-      if (!details.classList.contains('is-open')) details.open = false;
+      if (!details._targetOpen) details.open = false;
     };
     if (panel) panel.addEventListener('transitionend', e => {
       if (e.propertyName === 'grid-template-rows') finish();
@@ -215,22 +231,10 @@
     if (!summary) return;
     summary.addEventListener('click', e => {
       e.preventDefault();
-      const next = !details.classList.contains('is-open');
+      const next = !isDetailsOpen(details);
       pinTrigger(summary, () => setDetailsOpen(details, next, syncExpandAllBtn));
     });
   });
-
-  const skillFilterBtns = $$('[data-skill-filter]');
-  const skillGroups = $$('.skill-group');
-  const toggleAllSkillsBtn = $('#toggle-all-skills');
-
-  const syncExpandAllBtn = () => {
-    if (!toggleAllSkillsBtn) return;
-    const visible = skillGroups.filter(g => !g.hidden);
-    const allOpen = visible.length > 0 && visible.every(g => g.classList.contains('is-open'));
-    toggleAllSkillsBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
-    toggleAllSkillsBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
-  };
 
   skillFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {

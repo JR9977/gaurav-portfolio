@@ -235,7 +235,9 @@ a { color: inherit; }
       var(--red) calc(var(--gutter) - 0.3125rem) calc(var(--gutter) - 0.25rem),
       transparent calc(var(--gutter) - 0.25rem)),
     linear-gradient(to bottom, transparent calc(var(--rl) - 1px), var(--rule) calc(var(--rl) - 1px));
-  background-size: 100% 100%, 100% var(--rl);
+  background-size: var(--gutter) 16px, 100% var(--rl);
+  background-position: left top, left top;
+  background-repeat: repeat-y, repeat;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 14px 40px rgb(0 0 0 / 0.4);
 }
 
@@ -504,19 +506,17 @@ a.folio:hover, a.folio:focus-visible {
 .acct-body {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
   visibility: hidden;
   margin-top: 0;
   overflow-anchor: none;
-  transition: grid-template-rows 0.38s var(--ease-panel), opacity 0.26s ease-out, visibility 0s linear 0.38s;
+  transition: grid-template-rows 0.36s var(--ease-panel), visibility 0s linear 0.36s;
 }
 .acct-body.is-open {
   grid-template-rows: 1fr;
-  opacity: 1;
   visibility: visible;
-  transition: grid-template-rows 0.38s var(--ease-panel), opacity 0.28s ease-out 0.06s, visibility 0s;
+  transition: grid-template-rows 0.36s var(--ease-panel), visibility 0s;
 }
-html:not(.js) .acct-body { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+html:not(.js) .acct-body { grid-template-rows: 1fr; visibility: visible; }
 html:not(.js) .acct-toggle, html:not(.js) .acct-toolbar, html:not(.js) .arch-cta { display: none; }
 .panel-clip { min-height: 0; overflow: hidden; }
 .arch-cta {
@@ -590,16 +590,14 @@ html:not(.js) .acct-toggle, html:not(.js) .acct-toolbar, html:not(.js) .arch-cta
 .detail-panel {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
   overflow-anchor: none;
-  transition: grid-template-rows 0.34s var(--ease-panel), opacity 0.24s ease-out;
+  transition: grid-template-rows 0.32s var(--ease-panel);
 }
 .row-more.is-open > .detail-panel, .skill-group.is-open > .detail-panel {
   grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows 0.34s var(--ease-panel), opacity 0.26s ease-out 0.04s;
+  transition: grid-template-rows 0.32s var(--ease-panel);
 }
-html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; opacity: 1; }
+html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; }
 .row-more p { margin-top: 0; font: 400 0.9375rem/var(--rl) var(--text); color: var(--ink); overflow-anchor: none; }
 
 .skill-groups { margin-top: var(--rl); box-shadow: inset 0 2px 0 var(--red); }
@@ -763,19 +761,17 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; opacity: 
 .info-panel {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
   visibility: hidden;
   margin-top: 0;
   overflow-anchor: none;
-  transition: grid-template-rows 0.36s var(--ease-panel), opacity 0.24s ease-out, visibility 0s linear 0.36s;
+  transition: grid-template-rows 0.34s var(--ease-panel), visibility 0s linear 0.34s;
 }
 .info-panel.is-open {
   grid-template-rows: 1fr;
-  opacity: 1;
   visibility: visible;
-  transition: grid-template-rows 0.36s var(--ease-panel), opacity 0.28s ease-out 0.05s, visibility 0s;
+  transition: grid-template-rows 0.34s var(--ease-panel), visibility 0s;
 }
-html:not(.js) .info-panel { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
 .panel-pad {
   padding: var(--rl) 1.125rem;
   background: rgb(255 255 255 / 0.42);
