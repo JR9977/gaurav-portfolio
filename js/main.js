@@ -112,8 +112,16 @@
     });
   };
 
+  const pinTrigger = (el, fn) => {
+    const before = el ? el.getBoundingClientRect().top : 0;
+    fn();
+    if (!el) return;
+    const delta = el.getBoundingClientRect().top - before;
+    if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, behavior: 'instant' });
+  };
+
   acctFilterBtns.forEach(btn => {
-    btn.addEventListener('click', () => applyAccountFilter(btn.dataset.acctFilter));
+    btn.addEventListener('click', () => pinTrigger(btn, () => applyAccountFilter(btn.dataset.acctFilter)));
   });
 
   accountArticles.forEach(article => {
@@ -121,7 +129,7 @@
     if (!btn) return;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
-      setAccountOpen(article, !open);
+      pinTrigger(btn, () => setAccountOpen(article, !open));
     });
   });
 
@@ -180,18 +188,20 @@
 
   skillFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.skillFilter;
-      skillFilterBtns.forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      pinTrigger(btn, () => {
+        const cat = btn.dataset.skillFilter;
+        skillFilterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        skillGroups.forEach(group => {
+          const match = cat === 'all' || group.dataset.skillCat === cat;
+          group.hidden = !match;
+          if (cat !== 'all' && match) group.open = true;
+        });
+        syncExpandAllBtn();
       });
-      skillGroups.forEach(group => {
-        const match = cat === 'all' || group.dataset.skillCat === cat;
-        group.hidden = !match;
-        if (cat !== 'all' && match) group.open = true;
-      });
-      syncExpandAllBtn();
     });
   });
 
@@ -199,12 +209,14 @@
 
   if (toggleAllSkillsBtn) {
     toggleAllSkillsBtn.addEventListener('click', () => {
-      const open = toggleAllSkillsBtn.getAttribute('aria-expanded') === 'true';
-      const next = !open;
-      skillGroups.forEach(group => {
-        if (!group.hidden) group.open = next;
+      pinTrigger(toggleAllSkillsBtn, () => {
+        const open = toggleAllSkillsBtn.getAttribute('aria-expanded') === 'true';
+        const next = !open;
+        skillGroups.forEach(group => {
+          if (!group.hidden) group.open = next;
+        });
+        syncExpandAllBtn();
       });
-      syncExpandAllBtn();
     });
   }
   syncExpandAllBtn();
@@ -379,9 +391,11 @@ Reply to: ${fields.reply.value.trim()}`;
     const panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
     btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      panel.hidden = open;
+      pinTrigger(btn, () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
     });
   });
 })();
