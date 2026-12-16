@@ -114,24 +114,19 @@
 }
 
 :root {
-
   --cloth: #7b1a1f;
   --cloth-deep: #571014;
   --cloth-tab: #962329;
   --thread: #ece6d6;
-
   --leaf: #e8ebe4;
   --leaf-deep: #dde1d8;
   --rule: rgb(38 66 118 / 0.2);
-
   --ink: #11172a;
   --ink-2: #3a4256;
   --red: #a3221b;
   --red-soft: rgb(163 34 27 / 0.14);
-
   --display: 'Archivo', 'Hind Vadodara', system-ui, sans-serif;
   --text: 'Hind Vadodara', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
   --rl: 1.875rem;
   --gutter: 7.5rem;
   --spine: 4.5rem;
@@ -155,7 +150,6 @@ body {
   font: 400 1.0625rem/var(--rl) var(--text);
   color: var(--ink);
   background-color: var(--cloth);
-
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 0h2v2H0z' fill='%23000' fill-opacity='.22'/%3E%3Cpath d='M2 2h2v2H2z' fill='%23fff' fill-opacity='.09'/%3E%3C/svg%3E");
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -168,10 +162,6 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .cloth-foot :focus-visible, .index :focus-visible, .skip:focus-visible { outline-color: var(--thread); }
 
-.sr-only {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
 .skip {
   position: fixed; left: 1rem; top: -4rem; z-index: 50;
   background: var(--cloth-deep); color: var(--thread); padding: 0.5rem 1rem;
@@ -213,14 +203,12 @@ a { color: inherit; }
   padding: calc(var(--rl) * 1) 2.5rem calc(var(--rl) * 2) var(--gutter);
   background-color: var(--leaf);
   background-image:
-
     linear-gradient(90deg,
       transparent calc(var(--gutter) - 0.75rem),
       var(--red) calc(var(--gutter) - 0.75rem) calc(var(--gutter) - 0.6875rem),
       transparent calc(var(--gutter) - 0.6875rem) calc(var(--gutter) - 0.3125rem),
       var(--red) calc(var(--gutter) - 0.3125rem) calc(var(--gutter) - 0.25rem),
       transparent calc(var(--gutter) - 0.25rem)),
-
     linear-gradient(to bottom, transparent calc(var(--rl) - 1px), var(--rule) calc(var(--rl) - 1px));
   background-size: 100% 100%, 100% var(--rl);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 14px 40px rgb(0 0 0 / 0.4);
@@ -258,7 +246,7 @@ a { color: inherit; }
   transform: translateX(-1px);
 }
 
-.display, h1, h2 {
+h1, h2 {
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 68%;
@@ -268,7 +256,6 @@ a { color: inherit; }
   color: var(--ink);
 }
 h1 {
-
   font-size: 8rem;
   line-height: calc(var(--rl) * 4);
   color: var(--red);
@@ -284,13 +271,12 @@ h3 {
   text-wrap: balance;
 }
 p { text-wrap: pretty; max-width: 62ch; }
-.fig, .num, time { font-variant-numeric: tabular-nums lining-nums; }
+.fig, time { font-variant-numeric: tabular-nums lining-nums; }
 .small {
   display: block;
   font: 600 0.75rem/var(--rl) var(--display); font-stretch: 100%;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2);
 }
-.red { color: var(--red); }
 
 .page-head {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
@@ -350,7 +336,6 @@ p { text-wrap: pretty; max-width: 62ch; }
 }
 .entries th .gu { display: block; font: 500 0.75rem/var(--rl) var(--text); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .entries th:only-child, .trial th { height: var(--rl); }
-.trial th { box-shadow: inset 0 2px 0 var(--red), inset 0 -1px 0 var(--red); }
 .entries th:first-child, .entries td:first-child { padding-left: 0; }
 .entries td {
   vertical-align: top; padding: 0 0.75rem; position: relative;
@@ -584,7 +569,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 }
 
 @media (max-width: 640px) {
-
   .entries th .gu { display: none; }
   .entries th { height: var(--rl); padding-inline: 0.5rem; letter-spacing: 0.06em; }
   .entries td { padding-inline: 0.5rem; }
