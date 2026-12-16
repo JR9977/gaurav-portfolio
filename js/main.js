@@ -213,13 +213,13 @@ Reply to: ${fields.reply.value.trim()}`;
     linkedinEl.textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, '');
   }
 
-  const figToggle = $('#fig31-toggle');
-  const figInfo = $('#fig31-info');
-  if (figToggle && figInfo) {
-    figToggle.addEventListener('click', () => {
-      const open = figToggle.getAttribute('aria-expanded') === 'true';
-      figToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-      figInfo.hidden = open;
+  $$('.info-btn[aria-controls]').forEach(btn => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
     });
-  }
+  });
 })();

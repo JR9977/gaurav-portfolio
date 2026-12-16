@@ -50,6 +50,20 @@
         <span>Ledger · <span lang="gu">ખાતાવહી</span></span>
         <span>Folio 1 · <span lang="gu">પાનું ૧</span></span>
       </div>
+      <div class="guide-bar">
+        <button class="info-btn" type="button" aria-expanded="false" aria-controls="guide-top">
+          <span class="info-i" aria-hidden="true">i</span> How to read this ledger
+        </button>
+      </div>
+      <div class="info-panel" id="guide-top" hidden>
+        <p><strong>Why a ledger (<em>bahi-khata</em> · ખાતાવહી)?</strong> Backend engineering is about structured records, reliability, and balance—so this portfolio uses Gujarati accounting folios paired with plain English.</p>
+        <ul>
+          <li><strong>Folios (પાનું 1–7) &amp; <code>do.</code>:</strong> Numbered cross-reference pages (click any number or press keys <strong>1–7</strong>). <code>do.</code> (ditto) means <em>same date as the row above</em>.</li>
+          <li><strong>Journal (જર્નલ):</strong> Chronological work history linking each role to the projects built there.</li>
+          <li><strong>Taken on (ઉધાર) / Delivered (જમા):</strong> In each project T-account, the left side is the problem taken on and the right side is the working solution delivered.</li>
+          <li><strong>Trial Balance (કાચું સરવૈયું):</strong> Active production skills mapped to the project folios where they were used.</li>
+        </ul>
+      </div>
 
       <div class="name">
         <span class="margin-no" aria-hidden="true">1</span>
@@ -164,6 +178,19 @@
         <span class="folio-no">Folios 3 – 5</span>
       </header>
       <p class="lede" data-post>Each project is an account. The left side is what was taken on, the right is what was delivered. The balance is the stack.</p>
+      <div class="guide-bar" data-post>
+        <button class="info-btn" type="button" aria-expanded="false" aria-controls="guide-taccount">
+          <span class="info-i" aria-hidden="true">i</span> Meaning of ઉધાર (Taken on) &amp; જમા (Delivered)
+        </button>
+      </div>
+      <div class="info-panel" id="guide-taccount" hidden>
+        <p><strong>T-account layout explained:</strong> Traditional accounting separates every account into two sides so responsibilities and outcomes are crystal clear.</p>
+        <ul>
+          <li><strong>Taken on · ઉધાર (Debit):</strong> The technical constraints, business requirements, or legacy bugs inherited on the project.</li>
+          <li><strong>Delivered · જમા (Credit):</strong> The concrete backend architecture, features, reliability fixes, and business outcomes shipped.</li>
+          <li><strong>Balance · Stack:</strong> The core languages, frameworks, and infrastructure left running in production.</li>
+        </ul>
+      </div>
 
       <article id="acct-3" class="account" data-post>
         <div class="account-head">
@@ -233,7 +260,7 @@
               <span class="info-i" aria-hidden="true">i</span> How this flow works
             </button>
           </figcaption>
-          <div class="fig-info" id="fig31-info" hidden>
+          <div class="info-panel" id="fig31-info" hidden>
             <p><strong>Why this architecture:</strong> Slow AI calls and payment webhooks cannot run directly inside a web request without timing out or double-charging users.</p>
             <ul>
               <li><strong>1 → 2 (Ingress &amp; Security):</strong> Every user action or payment webhook (Stripe, Razorpay, JVZoo IPN) is verified for auth tokens, HMAC signatures, role permissions, and credit balance before any work starts.</li>
@@ -383,7 +410,15 @@
         <li><span class="small">Education</span><span>BCA (2019–2022) · Veer Narmad South Gujarat University, Surat</span></li>
       </ul>
 
-      <p class="carry" data-post>Balance carried forward</p>
+      <div class="carry-row" data-post>
+        <button class="info-btn" type="button" aria-expanded="false" aria-controls="guide-carry">
+          <span class="info-i" aria-hidden="true">i</span> What does &ldquo;Balance carried forward&rdquo; mean?
+        </button>
+        <p class="carry">Balance carried forward</p>
+      </div>
+      <div class="info-panel" id="guide-carry" hidden>
+        <p><strong>Closing ledger mark:</strong> In bookkeeping, <em>&ldquo;Balance carried forward&rdquo;</em> marks the end of a page and signals that the working relationship continues onto the next page—here, by reaching out via email, WhatsApp, or LinkedIn above.</p>
+      </div>
     </section>
 
   </main>
