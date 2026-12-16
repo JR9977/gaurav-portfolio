@@ -402,14 +402,17 @@ a.folio {
   min-width: 2.75rem; min-height: 2.75rem; margin-block: calc((var(--rl) - 2.75rem) / 2);
   font: 800 1.25rem/1 var(--display); font-stretch: 80%; color: var(--red);
   font-variant-numeric: tabular-nums lining-nums;
-  text-decoration: none; position: relative;
+  text-decoration: underline;
+  text-decoration-color: rgb(163 34 27 / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  position: relative;
+  transition: text-decoration-color 0.2s ease-out, text-decoration-thickness 0.2s var(--ease);
 }
-a.folio::after {
-  content: ''; position: absolute; left: 0.625rem; right: 0.625rem; bottom: 0.65rem; height: 2px;
-  background: var(--red); transform: scaleY(0.5); opacity: 0.55; transform-origin: bottom;
-  transition: transform 0.2s var(--ease), opacity 0.2s ease-out;
+a.folio:hover, a.folio:focus-visible {
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
 }
-a.folio:hover::after, a.folio:focus-visible::after { transform: scaleY(1); opacity: 1; }
 .ref-hl { background: var(--red-soft); transition: background-color 0.2s ease-out; }
 .ref-hl-target { outline: 2px solid var(--red); outline-offset: 6px; }
 [id] { scroll-margin-top: calc(var(--rl) * 2); }
@@ -566,7 +569,7 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
   .js [data-post], .js [data-post].is-in { opacity: 1; transform: none; transition: none; }
   .js tr[data-post]::after { transform: none; }
   .account:target { animation: none; background: var(--red-soft); }
-  .index a, .btn, a.folio::after, .btn svg { transition: none; }
+  .index a, .btn, a.folio, .btn svg { transition: none; }
 }
 
 /* ---------- responsive ---------- */
