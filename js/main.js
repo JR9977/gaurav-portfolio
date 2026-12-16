@@ -481,9 +481,11 @@ Reply to: ${fields.reply.value.trim()}`;
     printResumeBtn.addEventListener('click', () => window.print());
   }
 
+  const balanceSection = $('#balance');
   let printSnapshot = null;
   addEventListener('beforeprint', () => {
     if (printSnapshot) return;
+    if (drawer && balanceSection) balanceSection.before(drawer);
     printSnapshot = {
       details: $$('details.row-more, details.skill-group').map(d => {
         const wasOpen = d.open;
@@ -506,6 +508,7 @@ Reply to: ${fields.reply.value.trim()}`;
   });
   addEventListener('afterprint', () => {
     if (!printSnapshot) return;
+    if (drawer && pageFoot) pageFoot.before(drawer);
     printSnapshot.details.forEach(([d, wasOpen]) => {
       d.open = wasOpen;
       d.classList.toggle('is-open', wasOpen);
