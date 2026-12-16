@@ -2,6 +2,8 @@
 *.pdf
 README.md
 DESIGN.md
+PLACEHOLDERS.md
+PRODUCT.md
 .impeccable/
 .opencode/
 .env*

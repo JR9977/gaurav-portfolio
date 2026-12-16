@@ -16,6 +16,8 @@ node_modules/
 .opencode/
 .env*
 
-# Private / Source PDF Documents (never commit or deploy)
+# Private / Source Documents & Pre-launch Notes (keep locally, never publish)
 *.pdf
+PLACEHOLDERS.md
+PRODUCT.md
 

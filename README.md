@@ -42,7 +42,9 @@ gaurav-portfolio/
 │   ├── favicon.svg     # Custom SVG favicon
 │   └── fonts/          # Self-hosted Archivo & Hind Vadodara (.woff2)
 ├── DESIGN.md           # Design system tokens and layout rules
-├── vercel.json         # Production security headers and font cache headers
+├── robots.txt          # Search crawler rules and sitemap reference
+├── sitemap.xml         # XML sitemap for search engines
+├── vercel.json         # Production CSP, security headers, and font caching
 ├── .vercelignore       # Excludes non-web docs and local files from deployment
 └── .gitignore
 ```
