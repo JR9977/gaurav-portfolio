@@ -4,13 +4,13 @@ Personal portfolio for **Gaurav Ghoghari** (`ગૌરવ`), a PHP & Laravel dev
 
 **Live:** https://gaurav-ghoghari.vercel.app
 
-Built with **zero frameworks and zero build steps** — semantic HTML, modular CSS, and vanilla JavaScript deployed on Vercel.
+Built with **zero frameworks and zero build steps**: semantic HTML, modular CSS, and vanilla JavaScript deployed on Vercel.
 
 ---
 
 ## Concept & Architecture
 
-The portfolio is structured as a **Gujarati merchant's *bahi-khata* (ખાતાવહી / ledger)** — presenting work history, production systems, and technical skills through accounting folios:
+The portfolio is structured as a **Gujarati merchant's *bahi-khata* (ખાતાવહી / ledger)**, presenting work history, production systems, and technical skills through accounting folios:
 
 | Folio | Section | Purpose |
 | --- | --- | --- |
