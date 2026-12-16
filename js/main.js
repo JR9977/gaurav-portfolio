@@ -481,23 +481,44 @@ Reply to: ${fields.reply.value.trim()}`;
     printResumeBtn.addEventListener('click', () => window.print());
   }
 
-  let printOpenSnapshot = [];
+  let printSnapshot = null;
   addEventListener('beforeprint', () => {
-    printOpenSnapshot = $$('details.row-more, details.skill-group').map(d => {
-      const wasOpen = d.open;
-      d.open = true;
-      d.classList.add('is-open');
-      return [d, wasOpen];
-    });
+    if (printSnapshot) return;
+    printSnapshot = {
+      details: $$('details.row-more, details.skill-group').map(d => {
+        const wasOpen = d.open;
+        const panel = $('.detail-panel', d);
+        d.open = true;
+        d.classList.add('is-open');
+        if (panel) panel.inert = false;
+        return [d, wasOpen];
+      }),
+      panels: $$('.acct-body, .info-panel').map(p => {
+        const wasInert = p.inert;
+        p.inert = false;
+        return [p, wasInert];
+      }),
+      hidden: $$('#accounts .account[hidden], .skill-group[hidden]').map(el => {
+        el.hidden = false;
+        return el;
+      })
+    };
   });
   addEventListener('afterprint', () => {
-    printOpenSnapshot.forEach(([d, wasOpen]) => {
+    if (!printSnapshot) return;
+    printSnapshot.details.forEach(([d, wasOpen]) => {
       d.open = wasOpen;
       d.classList.toggle('is-open', wasOpen);
       const panel = $('.detail-panel', d);
       if (panel) panel.inert = !wasOpen;
     });
-    printOpenSnapshot = [];
+    printSnapshot.panels.forEach(([p, wasInert]) => {
+      p.inert = wasInert;
+    });
+    printSnapshot.hidden.forEach(el => {
+      el.hidden = true;
+    });
+    printSnapshot = null;
   });
 
   const stageSpecs = {
