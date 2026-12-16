@@ -9,9 +9,10 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const isStatic = /[?&]static\b/.test(location.search);
+  if (isStatic) document.documentElement.classList.add('is-static');
   const reducedMotion =
-    matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    /[?&]static\b/.test(location.search);
+    matchMedia('(prefers-reduced-motion: reduce)').matches || isStatic;
 
   const todayEl = $('#today');
   if (todayEl) {
@@ -53,16 +54,36 @@
     else a.removeAttribute('aria-current');
   });
 
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setCurrentTab(visible.target.id);
-    }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.01] });
-    sections.forEach(section => spy.observe(section));
-  }
-  setCurrentTab('opening');
+  const syncActiveTab = () => {
+    if (!sections.length) return;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+      setCurrentTab(sections[sections.length - 1].id);
+      return;
+    }
+    const triggerY = window.innerHeight * 0.42;
+    let current = sections[0].id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= triggerY) current = section.id;
+    }
+    setCurrentTab(current);
+  };
+
+  let spyRaf = 0;
+  const scheduleTabSync = () => {
+    if (spyRaf) return;
+    spyRaf = requestAnimationFrame(() => {
+      spyRaf = 0;
+      syncActiveTab();
+    });
+  };
+  addEventListener('scroll', scheduleTabSync, { passive: true });
+  addEventListener('resize', scheduleTabSync, { passive: true });
+  addEventListener('hashchange', syncActiveTab);
+  tabs.forEach(a => a.addEventListener('click', () => {
+    const id = a.getAttribute('href').slice(1);
+    if (id) setCurrentTab(id);
+  }));
+  syncActiveTab();
 
   const accountArticles = $$('#accounts .account');
   const acctFilterBtns = $$('[data-acct-filter]');
@@ -232,6 +253,7 @@
     if (!target) return;
     if (id.startsWith('acct-')) revealAccount(id);
     target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    setCurrentTab(id.startsWith('acct-') ? 'accounts' : id);
     history.replaceState(null, '', `#${id}`);
   });
 
