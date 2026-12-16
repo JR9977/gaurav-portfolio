@@ -14,3 +14,4 @@ node_modules/
 # Local AI / Design Session Tooling
 .impeccable/
 .opencode/
+.env*
