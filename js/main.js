@@ -88,6 +88,8 @@
   const accountArticles = $$('#accounts .account');
   const acctFilterBtns = $$('[data-acct-filter]');
 
+  const isInstant = () => reducedMotion || document.documentElement.classList.contains('is-static');
+
   const setAccountOpen = (article, open) => {
     if (!article) return;
     const btn = $('.acct-toggle', article);
@@ -96,7 +98,9 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     const span = $('span', btn);
     if (span) span.textContent = open ? 'Hide T-Account' : 'Inspect T-Account';
-    body.hidden = !open;
+    body.classList.toggle('is-open', open);
+    body.setAttribute('aria-hidden', open ? 'false' : 'true');
+    body.inert = !open;
   };
 
   const applyAccountFilter = target => {
@@ -174,6 +178,48 @@
     '7': 'open-account'
   };
 
+  const setDetailsOpen = (details, open, onDone) => {
+    clearTimeout(details._closeTimer);
+    if (open) {
+      details.open = true;
+      if (isInstant()) {
+        details.classList.add('is-open');
+        if (onDone) onDone();
+        return;
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        details.classList.add('is-open');
+        if (onDone) onDone();
+      }));
+      return;
+    }
+    details.classList.remove('is-open');
+    if (onDone) onDone();
+    if (isInstant()) {
+      details.open = false;
+      return;
+    }
+    const panel = $('.detail-panel', details);
+    const finish = () => {
+      clearTimeout(details._closeTimer);
+      if (!details.classList.contains('is-open')) details.open = false;
+    };
+    if (panel) panel.addEventListener('transitionend', e => {
+      if (e.propertyName === 'grid-template-rows') finish();
+    }, { once: true });
+    details._closeTimer = setTimeout(finish, 360);
+  };
+
+  $$('details.row-more, details.skill-group').forEach(details => {
+    const summary = $('summary', details);
+    if (!summary) return;
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      const next = !details.classList.contains('is-open');
+      pinTrigger(summary, () => setDetailsOpen(details, next, syncExpandAllBtn));
+    });
+  });
+
   const skillFilterBtns = $$('[data-skill-filter]');
   const skillGroups = $$('.skill-group');
   const toggleAllSkillsBtn = $('#toggle-all-skills');
@@ -181,7 +227,7 @@
   const syncExpandAllBtn = () => {
     if (!toggleAllSkillsBtn) return;
     const visible = skillGroups.filter(g => !g.hidden);
-    const allOpen = visible.length > 0 && visible.every(g => g.open);
+    const allOpen = visible.length > 0 && visible.every(g => g.classList.contains('is-open'));
     toggleAllSkillsBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
     toggleAllSkillsBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
   };
@@ -198,14 +244,12 @@
         skillGroups.forEach(group => {
           const match = cat === 'all' || group.dataset.skillCat === cat;
           group.hidden = !match;
-          if (cat !== 'all' && match) group.open = true;
+          if (cat !== 'all' && match) setDetailsOpen(group, true);
         });
         syncExpandAllBtn();
       });
     });
   });
-
-  skillGroups.forEach(group => group.addEventListener('toggle', syncExpandAllBtn));
 
   if (toggleAllSkillsBtn) {
     toggleAllSkillsBtn.addEventListener('click', () => {
@@ -213,7 +257,7 @@
         const open = toggleAllSkillsBtn.getAttribute('aria-expanded') === 'true';
         const next = !open;
         skillGroups.forEach(group => {
-          if (!group.hidden) group.open = next;
+          if (!group.hidden) setDetailsOpen(group, next);
         });
         syncExpandAllBtn();
       });
@@ -230,11 +274,15 @@
     if (!drawer) return;
     if (open) {
       lastFocus = document.activeElement;
-      drawer.hidden = false;
+      drawer.inert = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      drawer.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       if (closeDrawerBtn) closeDrawerBtn.focus();
     } else {
-      drawer.hidden = true;
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
       document.body.style.overflow = '';
       if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     }
@@ -253,7 +301,7 @@
   }
 
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
       setDrawer(false);
       return;
     }
@@ -392,9 +440,11 @@ Reply to: ${fields.reply.value.trim()}`;
     if (!panel) return;
     btn.addEventListener('click', () => {
       pinTrigger(btn, () => {
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        panel.hidden = open;
+        const next = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        panel.classList.toggle('is-open', next);
+        panel.setAttribute('aria-hidden', next ? 'false' : 'true');
+        panel.inert = !next;
       });
     });
   });
