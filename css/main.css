@@ -172,7 +172,7 @@ body {
 a, button, label, summary { touch-action: manipulation; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.cloth :focus-visible, .index :focus-visible, .skip:focus-visible { outline-color: var(--thread); }
+.cloth-foot :focus-visible, .index :focus-visible, .skip:focus-visible { outline-color: var(--thread); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -414,7 +414,6 @@ a.folio:hover, a.folio:focus-visible {
   text-decoration-thickness: 2px;
 }
 .ref-hl { background: var(--red-soft); transition: background-color 0.2s ease-out; }
-.ref-hl-target { outline: 2px solid var(--red); outline-offset: 6px; }
 [id] { scroll-margin-top: calc(var(--rl) * 2); }
 .account:target { animation: flash 1.8s ease-out; }
 @keyframes flash { from { background: var(--red-soft); } to { background: transparent; } }
@@ -455,14 +454,7 @@ a.folio:hover, a.folio:focus-visible {
 .account + .account { margin-top: calc(var(--rl) * 3); }
 .account-head { display: flex; gap: 1rem; justify-content: space-between; align-items: flex-end; }
 .account-head h3 { max-width: 28ch; }
-.tag-sample {
-  font: 700 0.75rem/1 var(--display); font-stretch: 100%; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--red); border: 1.5px solid var(--red); padding: 0 0.5rem; white-space: nowrap;
-  display: inline-flex; align-items: center; height: calc(var(--rl) - 6px); margin-block: 3px;
-  transform: rotate(-2deg); align-self: flex-start;
-}
 .f-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tag-sample.inline { display: inline-block; height: auto; margin: 0 0 0 0.5rem; padding: 3px 8px; line-height: 1; vertical-align: baseline; align-self: auto; }
 .sub-short { display: none; }
 .account .context { color: var(--ink-2); margin-top: 0; max-width: 56ch; }
 .t {
@@ -498,15 +490,7 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 /* ---------- trial balance ---------- */
 /* rows are one line tall: keep link hit areas from overlapping */
 .trial a.folio { min-height: var(--rl); margin-block: 0; }
-.trial td.c-years, .trial th.c-years { width: 8rem; }
 .trial .c-name { width: 11rem; font-weight: 700; }
-.ph {
-  /* dashed underline drawn as a background so it never adds layout height */
-  background:
-    linear-gradient(90deg, var(--red) 0 3px, transparent 3px 5px) 0 100% / 5px 1px repeat-x,
-    var(--red-soft);
-  padding-inline: 0.15em;
-}
 
 /* ---------- open an account (form) ---------- */
 .form { margin-top: var(--rl); display: grid; gap: 0; }
@@ -527,7 +511,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
 .opts input::before { content: ''; width: 0.5rem; height: 0.5rem; background: var(--red); scale: 0; transition: scale 0.12s ease-out; }
 .opts input:checked::before { scale: 1; }
 .opts input:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.hit { position: relative; }
 .error { color: var(--red); font-size: 0.9375rem; font-weight: 600; min-height: var(--rl); }
 .form-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: var(--rl); align-items: center; min-height: calc(var(--rl) * 2); }
 .status:empty { display: none; }
@@ -584,8 +567,7 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
   .shell { grid-template-columns: 0.625rem minmax(0, 1fr) 0.625rem; justify-content: stretch; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   .spine span { display: none; }
   .spine { padding: 0; }
-  .leaf { padding-right: 1.25rem; }
-  .leaf { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); }
+  .leaf { padding-right: 1.25rem; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); }
 
   /* index becomes a bottom strip */
   .index {
@@ -635,8 +617,6 @@ figure.drawing figcaption { font-size: 0.875rem; line-height: var(--rl); color: 
   .entries th { height: var(--rl); padding-inline: 0.5rem; letter-spacing: 0.06em; }
   .entries td { padding-inline: 0.5rem; }
   .entries th:first-child, .entries td:first-child { padding-left: 0; }
-  .entries .c-date { width: 4.75rem; font-size: 0.9375rem; }
-  .entries .c-folio { width: 3.25rem; padding-inline: 0; }
   .entries .c-years, .entries th.c-years { display: none; }
   .entries td.c-part { font-size: 0.9375rem; }
   .entries .sub { font-size: 0.875rem; }

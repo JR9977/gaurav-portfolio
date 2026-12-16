@@ -90,10 +90,6 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     height: "30px"
-  tag-sample:
-    textColor: "{colors.madder-ink}"
-    rounded: "{rounded.none}"
-    typography: "{typography.label}"
 ---
 
 # Design System: Gaurav · Ledger
@@ -118,7 +114,7 @@ The system refuses three things. It is not the dark-mode developer template (bla
 A cloth-red ground, a cool chalk leaf, and two inks. Nothing else.
 
 ### Primary
-- **Madder Ink** (#a3221b): The printed ink of the ledger. Display name, section titles, rules, column heads, folio numerals, primary button fill, sample tags. 6.2:1 on the leaf.
+- **Madder Ink** (#a3221b): The printed ink of the ledger. Display name, section titles, rules, column heads, folio numerals, and primary button fill. 6.2:1 on the leaf.
 
 ### Neutral
 - **Bahi Cloth** (#7b1a1f): The ground behind the leaf, the spine and the phone bar. Always carried with the plain-weave tile.
@@ -129,7 +125,7 @@ A cloth-red ground, a cool chalk leaf, and two inks. Nothing else.
 - **Blue-Ink Rule** (rgb(38 66 118 / 0.2)): The ruled lines, one per ledger line.
 - **Blue-Black Ink** (#11172a): Body and strong text. 14.8:1 on the leaf.
 - **Ink Secondary** (#3a4256): Sub-lines, ledes, Gujarati glosses. 8.3:1.
-- **Madder Wash** (rgb(163 34 27 / 0.14)): Highlight tint for a cross-referenced entry, placeholders, focus fills.
+- **Madder Wash** (rgb(163 34 27 / 0.14)): Highlight tint for a cross-referenced entry and focus fills.
 
 ### Named Rules
 **The Two Inks Rule.** Red is what the form prints; blue-black is what was written in it. Red never carries a paragraph; ink never draws a rule.
@@ -176,7 +172,7 @@ Flat. The only shadow is the leaf lying on the cloth: `0 14px 40px rgb(0 0 0 / 0
 
 ## Shapes
 
-Square. Radius is 0 everywhere: leaf, tabs, buttons, tags, inputs. Structure is rules (1px soft, 1px, 2px, and the 3px double for totals). The one tilt in the system is the Sample tag (−2°), an honest rubber-stamp imperfection reserved for stamps.
+Square. Radius is 0 everywhere: leaf, tabs, buttons, and inputs. Structure is rules (1px soft, 1px, 2px, and the 3px double for totals).
 
 ## Components
 
@@ -187,7 +183,7 @@ Square, madder fill, chalk text, Archivo 75% width uppercase at 1.375rem, 44px t
 Cut cloth tabs on the leaf's right edge, vertical Archivo labels, a dashed thread outline as stitching. The current section's tab turns chalk and merges with the leaf. Hover nudges 4px; focus is a solid 2px thread ring. On phones they become a bottom strip of five equal tabs.
 
 ### Folio links
-A madder numeral over a short underline in a 44px target. Hovering or focusing one highlights the entry it points to; pressing 1 to 7 anywhere turns to that folio.
+A madder numeral with a baseline-anchored underline in a 44px target. Hovering or focusing one highlights the entry it points to; pressing 1 to 7 anywhere turns to that folio.
 
 ### Ledger tables
 Madder 2px top rule, 1px under the header, vertical hairlines between columns. A `do.` ditto marks repeated dates. Totals sit on a double rule.
@@ -198,9 +194,6 @@ Two columns split by a 2px vertical rule. Left, "Taken on / ઉધાર"; right
 ### Entry form
 Each field is a ruled line with a madder label. Radios are square with a filled centre. Errors appear inline in madder and focus moves to the first invalid field.
 
-### Sample tag
-A madder outline, 12px uppercase, tilted −2°. Marks content that must be replaced before publishing.
-
 ## Do's and Don'ts
 
 ### Do:
@@ -208,7 +201,6 @@ A madder outline, 12px uppercase, tilted −2°. Marks content that must be repl
 - **Do** draw in-flow rules with inset box-shadows or backgrounds.
 - **Do** pair Gujarati with plain English in the same row.
 - **Do** keep red for printed structure and blue-black for written content.
-- **Do** mark every unsupplied fact with `.ph` or a Sample tag and list it in PLACEHOLDERS.md.
 - **Do** keep the leaf at 1080px or less so cloth shows on both sides at 1440px.
 - **Do** keep motion to one grammar: a row is "posted" once (rule draws, text fades in), and reduced-motion shows everything immediately.
 
