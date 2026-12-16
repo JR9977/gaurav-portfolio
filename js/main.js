@@ -212,4 +212,14 @@ Reply to: ${fields.reply.value.trim()}`;
     linkedinEl.href = CONFIG.linkedin;
     linkedinEl.textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, '');
   }
+
+  const figToggle = $('#fig31-toggle');
+  const figInfo = $('#fig31-info');
+  if (figToggle && figInfo) {
+    figToggle.addEventListener('click', () => {
+      const open = figToggle.getAttribute('aria-expanded') === 'true';
+      figToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      figInfo.hidden = open;
+    });
+  }
 })();

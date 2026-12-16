@@ -190,30 +190,61 @@
         <div class="balance"><span class="small">Balance · stack</span><span class="stack" translate="no">PHP 8.1–8.5 · Laravel 10–13 · PostgreSQL · MySQL · Redis · Filament · Livewire · Stripe · Razorpay</span></div>
 
         <figure class="drawing">
-          <div class="fig-scroll" tabindex="0" role="group" aria-label="Modular SaaS request and queue pipeline, scrolls sideways on small screens">
-          <svg viewBox="0 0 640 150" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="1.75" role="img" aria-labelledby="fig31">
-            <title id="fig31">SaaS architecture: request and webhook entry, auth and RBAC guard, Redis queue and AI/billing service, MySQL or PostgreSQL persistence.</title>
-            <rect x="8" y="46" width="120" height="58"/><rect x="176" y="46" width="120" height="58"/>
-            <rect x="344" y="46" width="136" height="58"/><rect x="528" y="46" width="104" height="58"/>
-            <path d="M128 75h48M296 75h48M480 75h48" stroke-dasharray="5 4"/>
-            <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
-              <text x="68" y="80">API / IPN</text><text x="236" y="80">Auth + RBAC</text>
-              <text x="412" y="80">Redis + AI / Pay</text><text x="580" y="80">SQL Ledger</text>
+          <div class="fig-scroll" tabindex="0" role="group" aria-label="Production architecture diagram showing request, auth, queue, and database flow">
+          <svg viewBox="0 0 880 180" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.75" role="img" aria-labelledby="fig31">
+            <title id="fig31">System flow: Client request or signed webhook enters, passes auth and RBAC guard, runs AI or billing jobs on Redis queues, and commits atomically to SQL with Reverb real-time updates.</title>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1l8 4-8 4z" fill="#a3221b" stroke="none"/>
+              </marker>
+            </defs>
+            <rect x="4" y="48" width="184" height="74"/>
+            <rect x="232" y="48" width="184" height="74"/>
+            <rect x="460" y="48" width="184" height="74"/>
+            <rect x="688" y="48" width="188" height="74"/>
+            <path d="M188 85h40M416 85h40M644 85h40" stroke="#a3221b" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+            <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" text-anchor="middle">
+              <text x="96" y="79" font-size="15" font-weight="700">Client / Webhook</text>
+              <text x="96" y="102" font-size="12.5" fill="#3a4256">Web request or IPN</text>
+              <text x="324" y="79" font-size="15" font-weight="700">Auth &amp; Guard</text>
+              <text x="324" y="102" font-size="12.5" fill="#3a4256">Token, HMAC &amp; RBAC</text>
+              <text x="552" y="79" font-size="15" font-weight="700">Redis Queue</text>
+              <text x="552" y="102" font-size="12.5" fill="#3a4256">AI, FFmpeg &amp; billing</text>
+              <text x="782" y="79" font-size="15" font-weight="700">SQL + Reverb</text>
+              <text x="782" y="102" font-size="12.5" fill="#3a4256">Atomic commit &amp; push</text>
             </g>
             <g stroke="#a3221b" stroke-width="1.5">
-              <path d="M68 46 C68 28 56 20 44 14"/><path d="M236 46 C236 28 224 20 212 14"/>
-              <path d="M412 104 C412 124 400 132 388 138"/><path d="M580 104 C580 124 568 132 556 138"/>
+              <path d="M96 48 C96 30 82 22 68 16"/>
+              <path d="M324 48 C324 30 310 22 296 16"/>
+              <path d="M552 122 C552 142 538 150 524 156"/>
+              <path d="M782 122 C782 142 768 150 754 156"/>
             </g>
-            <g fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="18" font-weight="800" font-stretch="80%">
-              <text x="30" y="14">1</text><text x="198" y="14">2</text><text x="374" y="146">3</text><text x="542" y="146">4</text>
+            <g fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">
+              <text x="50" y="18">1</text>
+              <text x="278" y="18">2</text>
+              <text x="506" y="166">3</text>
+              <text x="736" y="166">4</text>
             </g>
           </svg>
           </div>
-          <figcaption>Fig. 3.1 · Production request, webhook, and async job flow used across ViralRevenueAI, SellIQ, and billing platforms.</figcaption>
+          <figcaption class="fig-cap">
+            <span>Fig. 3.1 · Production request, payment webhook, and async AI job flow across SaaS platforms.</span>
+            <button class="info-btn" type="button" id="fig31-toggle" aria-expanded="false" aria-controls="fig31-info">
+              <span class="info-i" aria-hidden="true">i</span> How this flow works
+            </button>
+          </figcaption>
+          <div class="fig-info" id="fig31-info" hidden>
+            <p><strong>Why this architecture:</strong> Slow AI calls and payment webhooks cannot run directly inside a web request without timing out or double-charging users.</p>
+            <ul>
+              <li><strong>1 → 2 (Ingress &amp; Security):</strong> Every user action or payment webhook (Stripe, Razorpay, JVZoo IPN) is verified for auth tokens, HMAC signatures, role permissions, and credit balance before any work starts.</li>
+              <li><strong>3 (Async Processing):</strong> Heavy AI generation, FFmpeg video rendering, and payout jobs are pushed to Redis/Horizon workers with retries and automatic credit refunds if an external provider fails.</li>
+              <li><strong>4 (Data Integrity &amp; Live UI):</strong> Balances and ledger rows commit inside atomic MySQL/PostgreSQL transactions, then Laravel Reverb pushes live status updates straight to the browser.</li>
+            </ul>
+          </div>
         </figure>
         <ol class="legend" aria-label="Figure 3.1 parts">
-          <li><b>1</b> Multi-panel route or signed IPN enters</li><li><b>2</b> Passport/Sanctum &amp; role check</li>
-          <li><b>3</b> Redis queue runs AI or gateway job</li><li><b>4</b> Credits &amp; ledger settle in SQL</li>
+          <li><b>1</b> User request or signed payment webhook enters</li><li><b>2</b> Passport/Sanctum, HMAC &amp; role check passes</li>
+          <li><b>3</b> Redis/Horizon worker runs AI, FFmpeg, or billing job</li><li><b>4</b> SQL transaction commits ledger &amp; Reverb updates UI</li>
         </ol>
       </article>
 
