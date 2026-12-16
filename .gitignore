@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Deployment & Dependencies
+.vercel
+node_modules/
+
+# Local AI / Design Session Tooling
+.impeccable/
+.opencode/
