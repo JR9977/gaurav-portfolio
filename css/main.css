@@ -644,7 +644,8 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; opacity: 
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgb(17 23 42 / 0.68);
+  background: rgb(17 23 42 / 0.62);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -652,31 +653,34 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; opacity: 
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease-out, visibility 0s linear 0.24s;
+  transition: opacity 0.26s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.26s;
 }
 .drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.24s ease-out, visibility 0s;
+  transition: opacity 0.28s var(--ease), visibility 0s;
 }
 .drawer-sheet {
   width: 100%;
   max-width: 56rem;
-  max-height: 90vh;
+  max-height: min(90svh, 48rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--leaf);
   color: var(--ink);
   border-top: 4px solid var(--red);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 0.48);
   padding: 1.5rem 2rem;
-  transform: translateY(14px) scale(0.985);
+  transform: translateY(20px) scale(0.95);
   opacity: 0;
-  transition: transform 0.3s var(--ease), opacity 0.22s ease-out;
+  will-change: transform, opacity;
+  transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in;
 }
 .drawer-backdrop.is-open .drawer-sheet {
   transform: translateY(0) scale(1);
   opacity: 1;
+  transition: transform 0.36s var(--ease), opacity 0.28s ease-out 0.03s;
 }
 .drawer-head {
   display: flex;
@@ -971,9 +975,8 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; opacity: 1; visibility: vis
   .sg-row span { grid-column: 1 / -1; border-left: 0; padding: 0; }
   .sg-row a.folio { grid-column: 2; grid-row: 1; }
   .sg-body { padding-left: 0; }
-  .drawer-backdrop { align-items: flex-end; padding: 0; }
-  .drawer-sheet { max-height: 88svh; padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); transform: translateY(100%); opacity: 1; }
-  .drawer-backdrop.is-open .drawer-sheet { transform: translateY(0); }
+  .drawer-backdrop { align-items: center; padding: 1rem; }
+  .drawer-sheet { max-height: calc(100svh - 2rem); padding: 1.25rem 1rem; }
   .t { grid-template-columns: 1fr; }
   .t > div, .t > div + div { padding: 0; box-shadow: none; }
   .t > div:first-child h4, .t > div + div h4 { margin-inline: 0; padding-left: 0; }

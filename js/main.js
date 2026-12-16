@@ -266,26 +266,59 @@
   syncExpandAllBtn();
 
   const drawer = $('#arch-drawer');
+  const drawerSheet = $('.drawer-sheet', drawer);
   const openDrawerBtn = $('#open-arch-drawer');
   const closeDrawerBtn = $('#close-arch-drawer');
+  const pageShell = $('.shell');
+  const pageFoot = $('.cloth-foot');
   let lastFocus = null;
 
   const setDrawer = open => {
     if (!drawer) return;
+    clearTimeout(drawer._lockTimer);
     if (open) {
       lastFocus = document.activeElement;
+      const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      document.body.style.paddingRight = sbw ? `${sbw}px` : '';
+      document.body.style.overflow = 'hidden';
+      if (pageShell) pageShell.inert = true;
+      if (pageFoot) pageFoot.inert = true;
+      if (drawerSheet) drawerSheet.scrollTop = 0;
       drawer.inert = false;
       drawer.setAttribute('aria-hidden', 'false');
-      drawer.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      if (closeDrawerBtn) closeDrawerBtn.focus();
-    } else {
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      drawer.inert = true;
-      document.body.style.overflow = '';
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      if (isInstant()) {
+        drawer.classList.add('is-open');
+        void drawer.offsetHeight;
+        if (closeDrawerBtn) closeDrawerBtn.focus({ preventScroll: true });
+      } else {
+        requestAnimationFrame(() => {
+          drawer.classList.add('is-open');
+          void drawer.offsetHeight;
+          if (closeDrawerBtn) closeDrawerBtn.focus({ preventScroll: true });
+        });
+      }
+      return;
     }
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
+    const unlock = () => {
+      clearTimeout(drawer._lockTimer);
+      if (drawer.classList.contains('is-open')) return;
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      if (pageShell) pageShell.inert = false;
+      if (pageFoot) pageFoot.inert = false;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    };
+    if (isInstant()) {
+      unlock();
+      return;
+    }
+    drawer.addEventListener('transitionend', e => {
+      if (e.target === drawer && e.propertyName === 'opacity') unlock();
+    }, { once: true });
+    drawer._lockTimer = setTimeout(unlock, 290);
   };
 
   if (openDrawerBtn && drawer) {
