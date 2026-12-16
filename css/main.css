@@ -1046,81 +1046,136 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   .small-btn { white-space: normal; min-height: calc(var(--rl) * 2 - 12px); height: calc(var(--rl) * 2 - 12px); margin-block: 6px; font-size: 0.8125rem; line-height: 1.15; padding: 0 0.75rem; text-align: left; }
 }
 
+.print-meta { display: none; }
+
 @page {
   size: A4;
-  margin: 11mm 13mm;
+  margin: 11mm 12mm;
 }
 
 @media print {
-  :root { --rl: 1.25rem; --gutter: 0px; }
+  :root { --rl: 1.35rem; --gutter: 3.35rem; }
+  html, body {
+    background: #fff !important;
+    color: #11172a;
+    padding: 0;
+    font-size: 9.25pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .js [data-post], .is-static.js [data-post] { opacity: 1 !important; transform: none !important; }
   .js tr[data-post]::after { transform: none !important; }
-  body {
-    background: #fff; color: #11172a; padding: 0; font-size: 9.25pt; line-height: 1.38;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .index, .spine, .skip, .m-bar, .margin-no, .guide-bar, .info-panel, .acct-toolbar, .acct-toggle, .arch-cta, .drawer-backdrop, .form, .form-actions, .carry-row, .action-row, .chip.muted, .cloth-foot, .row-more summary, .page .lede, .journal-table .sub, .sg-chips { display: none !important; }
+  .index, .spine, .skip, .m-bar, .guide-bar, .info-panel, .acct-toolbar, .acct-toggle, .arch-cta, .drawer-backdrop, .form, .form-actions, .carry-row .info-btn, .action-row, .chip.muted, .cloth-foot, .row-more summary, .page .lede, .journal-table .sub, .sg-chips, .screen-only { display: none !important; }
+  .print-meta { display: block !important; margin-top: 0.3rem; font: 500 8.15pt/1.4 var(--text); color: var(--ink-2); white-space: nowrap; }
+  .print-meta a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--red-soft); }
   .shell { display: block; max-width: none; }
-  .leaf { box-shadow: none; background: #fff !important; padding: 0; }
+  .leaf {
+    position: relative;
+    box-shadow: none;
+    background: transparent !important;
+    padding: 0.15rem 0.25rem 0.25rem var(--gutter) !important;
+  }
+  .leaf::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) - 0.75rem);
+    width: 4px;
+    border-left: 1px solid var(--red);
+    border-right: 1px solid var(--red);
+    pointer-events: none;
+  }
   #opening { min-height: 0 !important; display: block; }
-  .topline { margin-bottom: 0.35rem; }
-  .topline span { font-size: 0.6875rem; line-height: 1.4; }
-  .name { margin: 0 0 0.5rem; gap: 0.5rem; }
-  .name-line { top: 0 !important; gap: 0.75rem; }
-  h1 { font-size: 2.35rem !important; line-height: 1 !important; }
-  .gu-name { font-size: 1.5rem !important; line-height: 1 !important; }
-  .role { font-size: 1.15rem !important; line-height: 1.25 !important; }
-  .where { font-size: 0.875rem !important; line-height: 1.3 !important; }
-  .page + .page { margin-top: 1rem; }
-  .page-head { margin-bottom: 0.45rem; break-after: avoid; page-break-after: avoid; }
-  .page-head h2 { font-size: 1.5rem !important; line-height: 1.25 !important; }
-  .page-head h2 .gu { font-size: 0.95rem !important; line-height: 1.25 !important; top: 0; }
-  .page-head .folio-no { display: block !important; font-size: 0.75rem; line-height: 1.25; }
-  .entries { margin-top: 0.35rem; }
-  .entries th { height: auto !important; padding: 0.25rem 0.5rem !important; font-size: 0.65rem; line-height: 1.3; }
+  .topline { margin-bottom: 0.65rem; padding-bottom: 0.15rem; box-shadow: inset 0 -1px 0 var(--red); }
+  .topline span { font-size: 7.5pt; line-height: 1.3; }
+  .name { margin: 0 0 0.85rem; gap: 0.35rem; }
+  .name-line { top: 0 !important; gap: 0.85rem; align-items: baseline; }
+  h1 { font-size: 3.1rem !important; line-height: 0.95 !important; }
+  .gu-name { font-size: 1.85rem !important; line-height: 1 !important; }
+  .role { font-size: 1.25rem !important; line-height: 1.25 !important; margin-top: 0.15rem; }
+  .where { font-size: 0.95rem !important; line-height: 1.3 !important; }
+  .margin-no {
+    display: block !important;
+    position: absolute;
+    right: 100%;
+    margin-right: 1.05rem;
+    top: 0.12rem;
+    font-size: 1.45rem !important;
+    line-height: 1 !important;
+    color: var(--red);
+  }
+  #accounts .page-head .margin-no { font-size: 1.12rem !important; top: 0.24rem; margin-right: 0.95rem; }
+  .account-head .margin-no { font-size: 1.35rem !important; top: 0.05rem; }
+  .page + .page { margin-top: 1.5rem; }
+  #accounts { break-before: page; page-break-before: always; margin-top: 0 !important; }
+  #balance { break-before: page; page-break-before: always; margin-top: 0 !important; }
+  .page-head { margin-bottom: 0.65rem; padding-bottom: 0.12rem; break-after: avoid; page-break-after: avoid; }
+  .page-head h2 { font-size: 1.65rem !important; line-height: 1.2 !important; column-gap: 0.75rem; }
+  .page-head h2 .gu { font-size: 1rem !important; line-height: 1.2 !important; top: -0.05rem; }
+  .page-head .folio-no { display: block !important; font-size: 7.5pt; line-height: 1.25; }
+  .entries { margin-top: 0.5rem; }
+  .entries th { height: auto !important; padding: 0.35rem 0.6rem !important; font-size: 7pt; line-height: 1.3; }
   .entries th .gu { display: none !important; }
-  .entries td { padding: 0.25rem 0.5rem !important; font-size: 8.75pt; line-height: 1.35; }
+  .entries td { padding: 0.42rem 0.6rem !important; font-size: 8.75pt; line-height: 1.4; }
   .entries th:first-child, .entries td:first-child { padding-left: 0 !important; }
-  .entries .c-date { width: 6.75rem !important; font-size: 8.25pt; }
-  .entries .c-folio { width: 2.75rem !important; }
-  .entries .c-years, .entries th.c-years { display: table-cell !important; width: 3.25rem !important; }
+  .entries .c-date { width: 7.25rem !important; font-size: 8.25pt; }
+  .entries .c-folio { width: 3rem !important; }
+  .entries .c-years, .entries th.c-years { display: table-cell !important; width: 3.5rem !important; }
   .yrs-inline { display: none !important; }
-  .opening .sub { display: block !important; }
+  .opening .sub { display: block !important; font-size: 8.5pt; line-height: 1.38; margin-top: 0.1rem; }
   .opening .sub-short { display: none !important; }
-  .row-more p { font-size: 8.5pt; line-height: 1.35; margin-top: 0.15rem; }
-  a.folio { min-height: 1.25rem !important; height: auto !important; margin-block: 0 !important; font-size: 0.95rem; width: 2rem !important; min-width: 0 !important; }
-  .account { margin-top: 0.75rem; padding-bottom: 0.45rem; break-inside: avoid; page-break-inside: avoid; }
-  .account + .account { margin-top: 0.75rem; }
+  .row-more p { font-size: 8.5pt; line-height: 1.38; margin-top: 0.15rem; }
+  a.folio { min-height: 1.3rem !important; height: auto !important; margin-block: 0 !important; font-size: 0.95rem; width: 2rem !important; min-width: 0 !important; text-decoration: none !important; }
+  .account { margin-top: 0.9rem; padding-bottom: 0.55rem; break-inside: avoid; page-break-inside: avoid; }
+  .account + .account { margin-top: 0.9rem; }
   .account-head { flex-direction: row !important; break-after: avoid; page-break-after: avoid; }
   .account-head h3 { font-size: 1.05rem !important; line-height: 1.25 !important; max-width: none; }
-  .acct-kicker { line-height: 1.3 !important; }
-  .account .context { font-size: 8.75pt; line-height: 1.35; }
-  .acct-chips { margin-top: 0.2rem; }
-  .chip { height: auto; padding: 0.1rem 0.4rem; font-size: 7.75pt; line-height: 1.2; margin-block: 2px; }
+  .acct-kicker { line-height: 1.3 !important; font-size: 7pt; }
+  .account .context { font-size: 8.5pt; line-height: 1.36; max-width: none; margin-top: 0.12rem; }
+  .acct-chips { margin-top: 0.22rem; }
+  .chip { height: auto; padding: 0.12rem 0.45rem; font-size: 7.5pt; line-height: 1.2; margin-block: 2px; }
   .acct-body, .detail-panel { grid-template-rows: 1fr !important; visibility: visible !important; }
   .panel-clip { overflow: visible !important; }
-  .t { grid-template-columns: 1fr 1fr !important; margin-top: 0.35rem; }
-  .t > div { padding: 0 0.75rem 0 0 !important; }
-  .t > div + div { padding: 0 0 0 0.75rem !important; box-shadow: inset 1.5px 0 0 var(--red) !important; }
-  .t > div:first-child h4 { margin-right: -0.75rem !important; }
-  .t > div + div h4 { margin-left: -0.75rem !important; padding-left: 0.75rem !important; }
-  .t h4 { font-size: 7.5pt; line-height: 1.4; }
-  .t li { font-size: 8.25pt; line-height: 1.32; }
-  .eng-note { padding-top: 0.2rem; line-height: 1.32; gap: 0.25rem 0.75rem; }
-  .eng-note .eng-copy { flex: 1 1 20rem; font-size: 8.25pt; line-height: 1.32; }
-  .balance { padding: 0.2rem 0 0.25rem; gap: 0.25rem 0.75rem; }
-  .balance .stack { font-size: 8.25pt; line-height: 1.3; }
-  .skill-groups { margin-top: 0.4rem; }
+  .t { grid-template-columns: 1fr 1fr !important; margin-top: 0.4rem; }
+  .t > div { padding: 0.15rem 0.85rem 0.22rem 0 !important; }
+  .t > div + div { padding: 0.15rem 0 0.22rem 0.85rem !important; box-shadow: inset 1.5px 0 0 var(--red) !important; }
+  .t > div:first-child h4 { margin-right: -0.85rem !important; }
+  .t > div + div h4 { margin-left: -0.85rem !important; padding-left: 0.85rem !important; }
+  .t h4 { font-size: 7pt; line-height: 1.4; }
+  .t li { font-size: 8.15pt; line-height: 1.35; padding-block: 0.08rem; }
+  .eng-note, .balance {
+    display: grid !important;
+    grid-template-columns: 13rem minmax(0, 1fr) !important;
+    align-items: baseline;
+    gap: 0.75rem !important;
+  }
+  .eng-note { padding: 0.24rem 0 !important; line-height: 1.35; }
+  .eng-note .eng-copy { flex: none; font-size: 8.15pt; line-height: 1.35; }
+  .balance { padding: 0.24rem 0 0.3rem !important; }
+  .balance .stack { font-size: 8.15pt; line-height: 1.35; font-weight: 600; }
+  .skill-groups { margin-top: 0.75rem; }
   .skill-group { break-inside: avoid; page-break-inside: avoid; }
-  .skill-group summary { min-height: 1.4rem; padding: 0.15rem 0; break-after: avoid; page-break-after: avoid; }
-  .sg-title { font-size: 9pt; line-height: 1.28; }
+  .skill-group summary {
+    min-height: 1.65rem;
+    padding: 0.35rem 0;
+    break-after: avoid;
+    page-break-after: avoid;
+    box-shadow: inset 0 -1px 0 rgb(163 34 27 / 0.25);
+  }
+  .sg-title { font-size: 9.25pt; line-height: 1.3; gap: 0; color: var(--red); letter-spacing: 0.02em; }
+  .sg-title::before { content: none !important; display: none !important; }
   .sg-body { padding-left: 0 !important; }
-  .sg-row { grid-template-columns: 11.25rem minmax(0, 1fr) 2.25rem !important; }
-  .sg-row strong { padding: 0.14rem 0.5rem 0.14rem 1.15rem !important; font-size: 8.25pt; line-height: 1.28; }
-  .sg-row span { grid-column: auto !important; padding: 0.14rem 0.5rem !important; font-size: 8.25pt; line-height: 1.28; border-left: 1px solid var(--red-soft) !important; }
-  .sg-row a.folio { grid-column: auto !important; grid-row: auto !important; padding: 0.14rem 0 !important; border-left: 1px solid var(--red-soft) !important; }
-  .contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; margin-top: 0.45rem; break-inside: avoid; page-break-inside: avoid; }
-  .contacts li { grid-template-columns: 5.5rem minmax(0, 1fr) !important; line-height: 1.4; padding-block: 0.15rem; font-size: 8.75pt; }
+  .sg-row { grid-template-columns: 13rem minmax(0, 1fr) 2.5rem !important; align-items: baseline !important; }
+  .sg-row strong { padding: 0.32rem 0.6rem 0.32rem 0 !important; font-size: 8.5pt; line-height: 1.38; }
+  .sg-row span { grid-column: auto !important; padding: 0.32rem 0.6rem !important; font-size: 8.5pt; line-height: 1.38; border-left: 1px solid var(--red-soft) !important; }
+  .sg-row a.folio { grid-column: auto !important; grid-row: auto !important; padding: 0.32rem 0 !important; border-left: 1px solid var(--red-soft) !important; }
+  #open-account { margin-top: 2rem; }
+  .contacts { display: block !important; margin-top: 0.75rem; break-inside: avoid; page-break-inside: avoid; }
+  .contacts li { display: grid !important; grid-template-columns: 13rem minmax(0, 1fr) !important; align-items: baseline; line-height: 1.5; padding-block: 0.38rem; font-size: 8.75pt; }
+  .contacts a { text-decoration: none; border-bottom: 1px solid var(--red-soft); }
+  .carry-row { display: flex !important; justify-content: flex-end !important; margin-top: 1.75rem !important; padding-top: 0.55rem !important; min-height: 0 !important; }
   .small { line-height: 1.35; font-size: 7pt; }
   p { orphans: 3; widows: 3; }
   .entries tr { break-inside: avoid; page-break-inside: avoid; }
