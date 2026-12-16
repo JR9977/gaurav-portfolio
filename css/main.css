@@ -463,12 +463,15 @@ a.folio:hover, a.folio:focus-visible {
   color: var(--red);
   background: transparent;
   border: 0;
-  box-shadow: inset 0 0 0 1.5px var(--red);
+  box-shadow: inset 0 2px 0 var(--leaf), inset 0 -2px 0 var(--leaf), inset 0 0 0 1.5px var(--red);
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
-.acct-toggle:hover, .acct-toggle[aria-expanded="true"] { background: var(--red); color: var(--leaf); }
+.acct-toggle:hover, .acct-toggle[aria-expanded="true"] {
+  background: linear-gradient(to bottom, transparent 2px, var(--red) 2px calc(100% - 2px), transparent calc(100% - 2px));
+  color: var(--leaf);
+}
 .acct-chips { display: flex; flex-wrap: wrap; gap: 0 0.5rem; margin-top: 0; }
 .chip {
   display: inline-flex;
@@ -863,11 +866,11 @@ html:not(.js) .acct-toggle, html:not(.js) .acct-toolbar, html:not(.js) .arch-cta
   .account-head { flex-direction: column; align-items: flex-start; gap: 0; }
   .account-head h3 { max-width: none; }
   .acct-toolbar { gap: 0 0.5rem; }
-  .filter-group { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .filter-group { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .filter-group::-webkit-scrollbar { display: none; }
   .sg-row { grid-template-columns: minmax(0, 1fr) 2.75rem; }
   .sg-row strong { padding-left: 0; }
-  .sg-row span { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .sg-row span { grid-column: 1 / -1; border-left: 0; padding: 0; }
   .sg-row a.folio { grid-column: 2; grid-row: 1; }
   .sg-body { padding-left: 0; }
   .drawer-backdrop { align-items: flex-end; padding: 0; }

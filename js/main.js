@@ -111,6 +111,13 @@
     setAccountOpen(target, true);
   };
 
+  const syncHashAccount = () => {
+    const hashId = location.hash.slice(1);
+    if (hashId.startsWith('acct-')) revealAccount(hashId);
+  };
+  syncHashAccount();
+  addEventListener('hashchange', syncHashAccount);
+
   $$('a.folio').forEach(link => {
     const refId = link.dataset.ref || (link.getAttribute('href') || '').replace(/^#/, '');
     if (link.dataset.ref) {
