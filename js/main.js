@@ -142,6 +142,14 @@
   const skillGroups = $$('.skill-group');
   const toggleAllSkillsBtn = $('#toggle-all-skills');
 
+  const syncExpandAllBtn = () => {
+    if (!toggleAllSkillsBtn) return;
+    const visible = skillGroups.filter(g => !g.hidden);
+    const allOpen = visible.length > 0 && visible.every(g => g.open);
+    toggleAllSkillsBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    toggleAllSkillsBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  };
+
   skillFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.skillFilter;
@@ -155,8 +163,11 @@
         group.hidden = !match;
         if (cat !== 'all' && match) group.open = true;
       });
+      syncExpandAllBtn();
     });
   });
+
+  skillGroups.forEach(group => group.addEventListener('toggle', syncExpandAllBtn));
 
   if (toggleAllSkillsBtn) {
     toggleAllSkillsBtn.addEventListener('click', () => {
@@ -165,10 +176,10 @@
       skillGroups.forEach(group => {
         if (!group.hidden) group.open = next;
       });
-      toggleAllSkillsBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
-      toggleAllSkillsBtn.textContent = next ? 'Collapse all' : 'Expand all';
+      syncExpandAllBtn();
     });
   }
+  syncExpandAllBtn();
 
   const drawer = $('#arch-drawer');
   const openDrawerBtn = $('#open-arch-drawer');
