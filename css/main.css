@@ -422,6 +422,10 @@ a.folio:hover, a.folio:focus-visible {
 .direct { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .direct:hover { color: var(--red); }
 .direct[hidden] { display: none; }
+.direct-btn { font: inherit; font-weight: 600; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.direct-btn:hover { color: var(--red); }
+.hero-copy-status:empty { display: none; }
+.hero-copy-status { font: 600 0.875rem/var(--rl) var(--text); color: var(--red); }
 
 #opening { display: flex; flex-direction: column; min-height: min(calc(100svh - var(--rl)), calc(var(--rl) * 30)); }
 @supports (height: round(down, 100px, 10px)) {
@@ -662,7 +666,7 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; }
 .drawer-sheet {
   width: 100%;
   max-width: 56rem;
-  max-height: min(90svh, 48rem);
+  max-height: min(90svh, 52rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--leaf);
@@ -708,6 +712,18 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; }
 .t ul { list-style: none; padding: 0; }
 .t li { margin: 0; }
 .t li + li { margin-top: 0; }
+.eng-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  box-shadow: inset 0 1px 0 var(--red-soft);
+  padding-top: 0;
+  line-height: var(--rl);
+}
+.eng-note .small { color: var(--red); }
+.eng-note .eng-copy { flex: 1 1 28rem; color: var(--ink); font-size: 0.9375rem; line-height: var(--rl); }
+.eng-note + .balance { margin-top: 0; }
 .balance {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
 }
@@ -786,8 +802,16 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
 .panel-pad li + li { margin-top: 0; }
 .panel-pad code { font-family: var(--display); font-weight: 700; font-size: 0.9em; background: var(--red-soft); padding: 0.05em 0.35em; }
 .legend { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; margin-top: var(--rl); font-size: 0.9375rem; width: 100%; }
-.legend li { display: flex; gap: 0.75rem; }
+.legend li { display: flex; gap: 0.75rem; cursor: pointer; padding: 0.15rem 0.4rem; margin-inline: -0.4rem; transition: background-color 0.15s ease-out; }
+.legend li:hover, .legend li.is-selected { background: var(--red-soft); }
 .legend b { font: 800 1.125rem/var(--rl) var(--display); font-stretch: 80%; color: var(--red); min-width: 1.25rem; }
+.arch-stage { cursor: pointer; outline: none; }
+.arch-stage rect { fill: transparent; transition: fill 0.16s ease-out, stroke 0.16s ease-out, stroke-width 0.16s ease-out; }
+.arch-stage:hover rect, .arch-stage.is-selected rect { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.25; }
+.arch-stage:focus-visible rect { stroke: var(--red); stroke-width: 2.75; }
+.arch-stage-detail { margin-top: 0.75rem; padding: 0.65rem 1rem; background: rgb(255 255 255 / 0.55); box-shadow: inset 3px 0 0 var(--red); font: 400 0.9375rem/1.55 var(--text); color: var(--ink); }
+.arch-stage-detail .small { color: var(--red); line-height: 1.4; margin-bottom: 0.15rem; }
+.arch-stage-detail p { max-width: none; }
 
 .form {
   margin-top: var(--rl);
@@ -1023,10 +1047,17 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
 }
 
 @media print {
-  .js [data-post] { opacity: 1 !important; transform: none !important; }
+  .js [data-post], .is-static.js [data-post] { opacity: 1 !important; transform: none !important; }
   .js tr[data-post]::after { transform: none !important; }
-  body { background: #fff; }
-  .index, .spine, .skip { display: none; }
-  .shell { display: block; }
-  .leaf { box-shadow: none; }
+  body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; }
+  .index, .spine, .skip, .m-bar, .guide-bar, .info-panel, .acct-toolbar, .acct-toggle, .arch-cta, .drawer-backdrop, .form, .form-actions, .carry-row .info-btn, .action-row, .chip.muted, .cloth-foot a[href="#opening"] { display: none !important; }
+  .shell { display: block; max-width: none; }
+  .leaf { box-shadow: none; background: #fff; padding: 0.4in; }
+  #opening { min-height: 0 !important; display: block; }
+  .page + .page { margin-top: 1.5rem; }
+  .acct-body, .detail-panel { grid-template-rows: 1fr !important; visibility: visible !important; }
+  .panel-clip { overflow: visible !important; }
+  .account, .skill-group, .entries tr { break-inside: avoid; }
+  h2, .page-head, .account-head { break-after: avoid; }
+  .cloth-foot { color: #3a4256; padding: 1rem 0.4in; }
 }

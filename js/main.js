@@ -195,8 +195,10 @@
   const setDetailsOpen = (details, open, onDone) => {
     clearTimeout(details._closeTimer);
     details._targetOpen = open;
+    const panel = $('.detail-panel', details);
     if (open) {
       details.open = true;
+      if (panel) panel.inert = false;
       if (isInstant()) {
         details.classList.add('is-open');
         if (onDone) onDone();
@@ -210,12 +212,12 @@
       return;
     }
     details.classList.remove('is-open');
+    if (panel) panel.inert = true;
     if (onDone) onDone();
     if (isInstant()) {
       details.open = false;
       return;
     }
-    const panel = $('.detail-panel', details);
     const finish = () => {
       clearTimeout(details._closeTimer);
       if (!details._targetOpen) details.open = false;
@@ -227,6 +229,8 @@
   };
 
   $$('details.row-more, details.skill-group').forEach(details => {
+    const panel = $('.detail-panel', details);
+    if (panel) panel.inert = !details.classList.contains('is-open');
     const summary = $('summary', details);
     if (!summary) return;
     summary.addEventListener('click', e => {
@@ -451,6 +455,93 @@ Reply to: ${fields.reply.value.trim()}`;
     heroEmail.href = `mailto:${CONFIG.email}`;
     heroEmail.textContent = CONFIG.email;
   }
+
+  const heroCopyBtn = $('#hero-copy');
+  const heroStatus = $('#hero-status');
+  if (heroCopyBtn) {
+    heroCopyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.email);
+        if (heroStatus) heroStatus.textContent = 'Email copied ✓';
+      } catch {
+        if (heroStatus) heroStatus.textContent = CONFIG.email;
+      }
+      clearTimeout(heroCopyBtn._timer);
+      heroCopyBtn._timer = setTimeout(() => {
+        if (heroStatus) heroStatus.textContent = '';
+      }, 2600);
+    });
+  }
+
+  const heroLi = $('#hero-li');
+  if (heroLi && CONFIG.linkedin) heroLi.href = CONFIG.linkedin;
+
+  const printResumeBtn = $('#print-resume');
+  if (printResumeBtn) {
+    printResumeBtn.addEventListener('click', () => window.print());
+  }
+
+  let printOpenSnapshot = [];
+  addEventListener('beforeprint', () => {
+    printOpenSnapshot = $$('details.row-more, details.skill-group').map(d => {
+      const wasOpen = d.open;
+      d.open = true;
+      d.classList.add('is-open');
+      return [d, wasOpen];
+    });
+  });
+  addEventListener('afterprint', () => {
+    printOpenSnapshot.forEach(([d, wasOpen]) => {
+      d.open = wasOpen;
+      d.classList.toggle('is-open', wasOpen);
+      const panel = $('.detail-panel', d);
+      if (panel) panel.inert = !wasOpen;
+    });
+    printOpenSnapshot = [];
+  });
+
+  const stageSpecs = {
+    '1': {
+      label: 'Stage 1 · Ingress',
+      text: 'Multi-panel Laravel routes, signed webhook endpoints (Stripe, Razorpay, PayPal, Cashfree, JVZoo IPN), and Delhivery shipping callbacks enter with request validation and replay guards.'
+    },
+    '2': {
+      label: 'Stage 2 · Security & Guard',
+      text: 'Laravel Sanctum/Passport bearer auth, RBAC role gates, webhook HMAC signature checks, and wallet balance validation block unauthorized or duplicate requests before queuing work.'
+    },
+    '3': {
+      label: 'Stage 3 · Async Queue Workers',
+      text: 'Slow OpenAI, Claude, Gemini, ElevenLabs, HeyGen, Sarvam, Deepgram, and PHP/FFmpeg jobs run off-thread on Redis & Laravel Horizon with retries, backoff, and timeout isolation.'
+    },
+    '4': {
+      label: 'Stage 4 · Atomic SQL & Live UI',
+      text: 'Credit debits, payout ledgers, and refund rollbacks commit atomically inside MySQL/PostgreSQL transactions, then Laravel Reverb pushes live status events straight to the browser.'
+    }
+  };
+  const stageDetailEl = $('#arch-stage-detail');
+  const stageNodes = $$('[data-stage]');
+  const setArchStage = n => {
+    const spec = stageSpecs[n];
+    if (!spec) return;
+    stageNodes.forEach(el => {
+      const active = el.dataset.stage === n;
+      el.classList.toggle('is-selected', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (stageDetailEl) {
+      $('.small', stageDetailEl).textContent = spec.label;
+      $('p', stageDetailEl).textContent = spec.text;
+    }
+  };
+  stageNodes.forEach(el => {
+    el.addEventListener('click', () => setArchStage(el.dataset.stage));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setArchStage(el.dataset.stage);
+      }
+    });
+  });
 
   const contactEmail = $('#c-email');
   if (contactEmail) {
