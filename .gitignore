@@ -15,3 +15,7 @@ node_modules/
 .impeccable/
 .opencode/
 .env*
+
+# Private / Source PDF Documents (never commit or deploy)
+*.pdf
+

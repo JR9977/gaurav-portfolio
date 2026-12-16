@@ -1,0 +1,6 @@
+# Never deploy private/source PDFs or local tooling to Vercel
+*.pdf
+.impeccable/
+.opencode/
+.env*
+.git/

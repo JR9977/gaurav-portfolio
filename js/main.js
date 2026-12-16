@@ -4,10 +4,10 @@
 
   /* ----- edit these: where the contact form sends things ----- */
   const CONFIG = {
-    email: 'hello@example.com',   // TODO: your real email
-    whatsapp: '',                 // e.g. '919XXXXXXXXX' (country code, no +). Leave empty to hide the button.
-    github: '',                   // e.g. 'https://github.com/username'
-    linkedin: ''                  // e.g. 'https://www.linkedin.com/in/username'
+    email: 'gaurav.ghoghari@hotmail.com',
+    whatsapp: '',
+    github: '',
+    linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari'
   };
 
   const $ = (s, r = document) => r.querySelector(s);
