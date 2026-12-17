@@ -1,6 +1,6 @@
-# Gaurav Ghoghari · Backend Engineering Portfolio
+# Gaurav Ghoghari · PHP & Laravel Backend Engineer Portfolio
 
-Personal portfolio for **Gaurav Ghoghari** (`ગૌરવ`), a PHP & Laravel developer based in Surat, Gujarat with **4+ years** of backend engineering experience across SaaS, AI, e-commerce, and API-driven web applications.
+Personal portfolio for **Gaurav Ghoghari**, a PHP & Laravel backend developer based in Surat, Gujarat with **4+ years** of production experience across multi-tenant SaaS, AI integrations, payment/IPN pipelines, and enterprise web platforms.
 
 **Live:** https://gaurav-ghoghari.vercel.app
 
@@ -8,24 +8,36 @@ Built with **zero frameworks and zero build steps**: semantic HTML, modular CSS,
 
 ---
 
-## Concept & Architecture
+## Architecture & Sections
 
-The portfolio is structured as a **Gujarati merchant's *bahi-khata* (ખાતાવહી / ledger)**, presenting work history, production systems, and technical skills through accounting folios:
+The default **Spec Pad** (`dossier`) layout pairs an engineering graph-pad aesthetic (Newsreader, IBM Plex Sans, and IBM Plex Mono) with structured progressive disclosure across five sections:
 
-| Folio | Section | Purpose |
+| Shortcut | Section | Purpose |
 | --- | --- | --- |
-| **1** | **Opening** (`#opening`) | Role, location, core stack, education, and quick summary |
-| **2** | **Journal** (`#journal`) | Chronological work history across PlusInfoLab, Freelance, Venner Infotech, and Webpixa Solution |
-| **3–5** | **Accounts** (`#accounts`) | Production accounts formatted as T-accounts (problems taken on vs. solutions delivered) |
-| **6** | **Trial Balance** (`#balance`) | Production stack cross-referenced to account folios |
-| **7** | **Open an Account** (`#open-account`) | Contact composer (email, clipboard copy, WhatsApp) and direct links |
+| **1** | **Overview** (`#opening`) | Role summary, location, availability, core stack table, and quick actions (`Copy email`, `LinkedIn`, `WhatsApp`, `Save PDF`) |
+| **2** | **Career** (`#journal`) | Chronological work history across PlusInfoLab, Freelance, Venner Infotech, and Webpixa Solution with expandable highlights |
+| **3–5** | **Projects & Architecture** (`#accounts`) | Interactive 4-stage request lifecycle diagram (`Client / Webhook → Auth & Guard → Redis Queue → SQL + Reverb`), filterable project groups, and two-column constraints vs. delivery breakdowns |
+| **6** | **Technical Stack** (`#balance`) | Filterable capabilities matrix (`Backend & DB`, `Payments & AI`, `Frontend & Infra`) cross-referenced to shipped projects |
+| **7** | **Contact** (`#open-account`) | Validated inquiry composer (`mailto:`, clipboard copy, WhatsApp) and direct contact details |
 
-### Key Highlights
+### Code-Level Theme Configuration
+
+`CONFIG.theme` in [`js/main.js`](js/main.js) (and `data-theme` on `<html>` in [`index.html`](index.html)) controls the active edition at the code level (or via `?theme=` query parameter):
+
+- `dossier` *(default)* — Engineering Spec Pad (`#171b20` drafting mat, `#f6f7f2` mineral graph sheet, cobalt & vermilion rules)
+- `portfolio` — Clean white architectural editorial layout (`#ffffff` ground, Oxford Pine accents)
+- `ledger` — Gujarati merchant *bahi-khata* (`ખાતાવહી`) cloth-bound ledger with bilingual Gujarati/English headers
+
+---
+
+## Key Highlights
+
 - **Zero-Dependency Static Stack:** Pure HTML, CSS, and vanilla JS with no bundler or runtime overhead.
-- **Self-Hosted Typography:** `Archivo` and `Hind Vadodara` (Latin, Latin-Ext, and Gujarati subsets) served locally from `assets/fonts/` under the SIL Open Font License.
-- **Keyboard Navigation:** Press keys **`1`–`7`** anywhere outside inputs to jump directly to any folio.
-- **Accessibility & Motion:** Semantic landmarks, skip links, `prefers-reduced-motion` support, and WCAG 2.2 AA contrast targets (`?static` disables reveal animations).
-- **Production Headers:** Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and immutable font caching configured via `vercel.json`.
+- **Self-Hosted Typography:** `Newsreader`, `IBM Plex Sans`, `IBM Plex Mono`, `Archivo`, and `Hind Vadodara` served locally from `assets/fonts/` (SIL Open Font License).
+- **Interactive Architecture Views:** Both an inline 4-stage pipeline plate (`#accounts`) and a centered, keyboard-accessible architecture modal (`#arch-drawer`).
+- **A4 Print / Save PDF Stylesheet:** Dedicated `@media print` rules expand project breakdowns, skills, and architecture diagrams cleanly into a print-ready resume.
+- **Keyboard & Accessibility:** Press **`1`–`7`** outside form inputs to jump to any section, `Escape` to close modals, skip link, `prefers-reduced-motion` support (`?static` disables reveal animations), `16px` mobile inputs, and WCAG 2.2 AA contrast.
+- **SEO & Production Security Headers:** Open Graph + Twitter cards, `WebSite` / `ProfilePage` / `Person` JSON-LD `@graph`, `robots.txt`, `sitemap.xml`, strict CSP, `Permissions-Policy`, and immutable font caching in [`vercel.json`](vercel.json).
 
 ---
 
@@ -33,19 +45,21 @@ The portfolio is structured as a **Gujarati merchant's *bahi-khata* (ખાત�
 
 ```text
 gaurav-portfolio/
-├── index.html          # Semantic folio markup, Open Graph metadata & JSON-LD schema
+├── index.html          # Semantic HTML, Open Graph metadata & JSON-LD @graph schema
 ├── css/
-│   └── main.css        # Ledger grid system, responsive layout, and print/motion rules
+│   └── main.css        # Spec Pad, Editorial, and Ledger themes, responsive & A4 print CSS
 ├── js/
-│   └── main.js         # Folio navigation (1–7 keys), scroll spy, and contact helpers
+│   └── main.js         # Config, interactive architecture flow, modal, filters, validation
 ├── assets/
 │   ├── favicon.svg     # Custom SVG favicon
-│   └── fonts/          # Self-hosted Archivo & Hind Vadodara (.woff2)
-├── DESIGN.md           # Design system tokens and layout rules
-├── robots.txt          # Search crawler rules and sitemap reference
-├── sitemap.xml         # XML sitemap for search engines
-├── vercel.json         # Production CSP, security headers, and font caching
-├── .vercelignore       # Excludes non-web docs and local files from deployment
+│   ├── og-preview.png  # 1200×630 social share card
+│   └── fonts/          # Self-hosted Newsreader, IBM Plex Sans/Mono, Archivo & Hind Vadodara (.woff2)
+├── DESIGN.md           # Design system tokens and layout specification
+├── PRODUCT.md          # Product brief and audience constraints
+├── robots.txt          # Search crawler directives and sitemap reference
+├── sitemap.xml         # XML sitemap
+├── vercel.json         # CSP, security headers, and immutable font caching
+├── .vercelignore       # Excludes non-web files from deployment
 └── .gitignore
 ```
 
@@ -53,7 +67,7 @@ gaurav-portfolio/
 
 ## Local Development
 
-Run any static file server from the project root:
+Run any static HTTP server from the project root:
 
 ```bash
 python3 -m http.server 8000
@@ -65,7 +79,13 @@ Then open **http://localhost:8000**.
 
 ## Deployment
 
-Deployed directly on **Vercel** (`https://gaurav-ghoghari.vercel.app`) as a static site:
+Connected to **Vercel** (`https://gaurav-ghoghari.vercel.app`) via `main`:
+
+```bash
+git push origin main
+```
+
+Or deploy directly via Vercel CLI:
 
 ```bash
 vercel --prod
