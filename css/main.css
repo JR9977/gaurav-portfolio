@@ -1595,6 +1595,45 @@ html[data-theme="dossier"] .btn.ghost:hover {
   color: var(--red);
 }
 
+html[data-theme="dossier"] .btn-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0 0.72rem;
+  background: #ffffff;
+  color: var(--red);
+  border: 1px solid rgb(22 72 196 / 0.38);
+  font: 600 0.75rem/1 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease), transform 0.12s var(--ease);
+}
+
+html[data-theme="dossier"] .btn-cv svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 0.16s var(--ease);
+}
+
+html[data-theme="dossier"] .btn-cv:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+html[data-theme="dossier"] .btn-cv:hover svg {
+  transform: translateY(1.5px);
+}
+
+html[data-theme="dossier"] .btn-cv:active {
+  transform: scale(0.96);
+}
+
 html[data-theme="dossier"] .direct {
   font-size: 0.9rem;
   font-weight: 500;
@@ -2600,6 +2639,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening .action-row .btn {
     grid-column: 1 / -1;
+    grid-row: 1;
     justify-content: center;
     min-height: 2.55rem;
     padding: 0.55rem 0.9rem;
@@ -2607,6 +2647,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-email {
     grid-column: 1 / 5;
+    grid-row: 2;
     display: flex;
     align-items: center;
     min-height: 2.3rem;
@@ -2622,6 +2663,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-copy {
     grid-column: 5 / 7;
+    grid-row: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2635,7 +2677,8 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     white-space: nowrap;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-li {
-    grid-column: 1 / 4;
+    grid-column: 1 / 3;
+    grid-row: 3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2647,7 +2690,8 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     text-decoration: none;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-wa {
-    grid-column: 4 / 7;
+    grid-column: 3 / 5;
+    grid-row: 3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2657,6 +2701,13 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     color: var(--ink);
     font: 600 0.7rem/1 var(--mono);
     text-decoration: none;
+  }
+  html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-cv {
+    grid-column: 5 / 7;
+    grid-row: 3;
+    min-height: 2.25rem;
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-wa[hidden] {
     display: none;
@@ -3199,6 +3250,11 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     min-height: 2.15rem;
     padding: 0.4rem 0.7rem;
     font-size: 0.7rem;
+  }
+  html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-cv {
+    min-height: 1.95rem;
+    font-size: 0.62rem;
+    padding: 0 0.3rem;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #opening #hero-email {
     min-height: 1.95rem;

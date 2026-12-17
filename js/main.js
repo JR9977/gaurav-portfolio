@@ -5,7 +5,8 @@
     theme: 'dossier',
     email: 'gaurav.ghoghari@hotmail.com',
     whatsapp: '',
-    linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari'
+    linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari',
+    cv: ''
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -948,6 +949,12 @@ Reply to: ${fields.reply.value.trim()}`;
   if (linkedinEl && CONFIG.linkedin) {
     linkedinEl.href = CONFIG.linkedin;
     linkedinEl.textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, '');
+  }
+
+  if (CONFIG.cv) {
+    $$('#hero-cv, #c-cv').forEach(el => {
+      el.href = CONFIG.cv;
+    });
   }
 
   $$('.info-btn[aria-controls]').forEach(btn => {
