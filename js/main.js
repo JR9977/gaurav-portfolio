@@ -6,7 +6,7 @@
     email: 'gaurav.ghoghari@hotmail.com',
     whatsapp: '',
     linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari',
-    cv: ''
+    cv: 'https://drive.google.com/file/d/1mmVHmPw_fAtRwGSetImnsphO8V_LpX9Q/view?usp=sharing'
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
