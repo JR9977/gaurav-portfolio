@@ -705,44 +705,59 @@ html:not(.js) details[open] > .detail-panel { grid-template-rows: 1fr; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.26s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.26s;
+  transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
 }
 .drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.28s var(--ease), visibility 0s;
+  transition: opacity 0.26s var(--ease), visibility 0s;
 }
 .drawer-sheet {
   width: 100%;
   max-width: 56rem;
-  max-height: min(90svh, 52rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  max-height: min(90dvh, 52rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--leaf);
   color: var(--ink);
   border-top: 4px solid var(--red);
   box-shadow: 0 28px 70px rgb(0 0 0 / 0.48);
-  padding: 1.5rem 2rem;
-  transform: translateY(20px) scale(0.95);
+  padding: 0;
+  margin: auto;
+  transform: translateY(16px) scale(0.97);
   opacity: 0;
-  will-change: transform, opacity;
-  transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.18s ease-in;
 }
 .drawer-backdrop.is-open .drawer-sheet {
-  transform: translateY(0) scale(1);
+  transform: none;
   opacity: 1;
-  transition: transform 0.36s var(--ease), opacity 0.28s ease-out 0.03s;
+  transition: transform 0.32s var(--ease), opacity 0.24s ease-out 0.02s;
 }
 .drawer-head {
+  flex: none;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.75rem;
+  padding: 1.25rem 1.75rem 0.9rem;
   box-shadow: inset 0 -2px 0 var(--red);
 }
-.drawer-body { margin-top: 1.25rem; }
+.drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.1rem 1.75rem 1.5rem;
+  margin-top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red-line) transparent;
+}
+.drawer-body::-webkit-scrollbar { width: 7px; }
+.drawer-body::-webkit-scrollbar-track { background: transparent; }
+.drawer-body::-webkit-scrollbar-thumb { background: var(--red-line); border: 0; box-shadow: none; }
+.drawer-body::-webkit-scrollbar-thumb:hover { background: var(--red); }
 .f-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sub-short { display: none; }
 .account .context { color: var(--ink-2); margin-top: 0; max-width: 56ch; }
@@ -846,13 +861,13 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   font: 400 0.9375rem/var(--rl) var(--text);
   color: var(--ink);
 }
-.drawer-note { margin-top: var(--rl); }
-.panel-pad p { max-width: none; margin-bottom: var(--rl); }
+.drawer-note { margin-top: 1rem; }
+.panel-pad p { max-width: none; margin-bottom: 0.85rem; }
 .panel-pad p:last-child { margin-bottom: 0; }
 .panel-pad ul { margin: 0; padding-left: 1.15rem; }
-.panel-pad li + li { margin-top: 0; }
+.panel-pad li + li { margin-top: 0.35rem; }
 .panel-pad code { font-family: var(--display); font-weight: 700; font-size: 0.9em; background: var(--red-soft); padding: 0.05em 0.35em; }
-.legend { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; margin-top: var(--rl); font-size: 0.9375rem; width: 100%; }
+.legend { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; row-gap: 0.25rem; margin-top: 1rem; font-size: 0.9375rem; width: 100%; }
 .legend li { display: flex; gap: 0.75rem; cursor: pointer; padding: 0.5rem 0.65rem; margin-inline: 0; transition: background-color 0.15s ease-out; }
 .legend li:hover, .legend li.is-selected { background: var(--red-soft); }
 .legend b { font: 800 1.125rem/var(--rl) var(--display); font-stretch: 80%; color: var(--red); min-width: 1.25rem; }
@@ -1051,7 +1066,9 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   .sg-row a.folio { grid-column: 2; grid-row: 1; }
   .sg-body { padding-left: 0; }
   .drawer-backdrop { align-items: center; padding: 1rem; }
-  .drawer-sheet { max-height: calc(100svh - 2rem); padding: 1.25rem 1rem; }
+  .drawer-sheet { max-height: min(86dvh, 52rem); padding: 0; }
+  .drawer-head { padding: 1rem 1.25rem 0.75rem; }
+  .drawer-body { padding: 0.95rem 1.25rem 1.25rem; }
   .t { grid-template-columns: 1fr; }
   .t > div, .t > div + div { padding: 0; box-shadow: none; }
   .t > div:first-child h4, .t > div + div h4 { margin-inline: 0; padding-left: 0; }
@@ -1099,7 +1116,7 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   .small-btn { white-space: normal; min-height: calc(var(--rl) * 2 - 12px); height: calc(var(--rl) * 2 - 12px); margin-block: 6px; font-size: 0.8125rem; line-height: 1.15; padding: 0 0.75rem; text-align: left; }
 }
 
-.print-meta, .sg-colhead, .nav-brand, .avail-pill, .hero-summary, .dossier-titleblock, .dossier-blueprint, .fig-scroll-hint { display: none; }
+.print-meta, .sg-colhead, .nav-brand, .avail-pill, .hero-summary, .dossier-titleblock, .dossier-blueprint { display: none; }
 .sg-colhead { padding: 0.5rem 0.75rem; }
 .where-row { margin: 0; }
 
@@ -1299,6 +1316,7 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   }
   .drawer-sheet {
     position: static !important;
+    display: block !important;
     width: auto !important;
     max-width: none !important;
     max-height: none !important;
@@ -1310,9 +1328,9 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
     transform: none !important;
     opacity: 1 !important;
   }
-  .drawer-head { padding-bottom: 0.38rem; box-shadow: none; border-bottom: 1.5px solid var(--red); break-after: avoid; page-break-after: avoid; }
+  .drawer-head { padding: 0 0 0.38rem !important; box-shadow: none; border-bottom: 1.5px solid var(--red); break-after: avoid; page-break-after: avoid; }
   .drawer-head h3 { font-size: 1.08rem !important; line-height: 1.25 !important; }
-  .drawer-body { margin-top: 0.65rem; }
+  .drawer-body { margin-top: 0.65rem; padding: 0 !important; overflow: visible !important; }
   .fig-scroll { overflow: visible !important; break-inside: avoid; page-break-inside: avoid; }
   .fig-scroll svg { min-width: 0 !important; width: 100% !important; height: auto !important; }
   .arch-stage.is-selected rect, .arch-stage:hover rect { fill: transparent !important; stroke: none !important; }
@@ -3471,8 +3489,12 @@ html[data-theme="dossier"] .arch-stage-detail {
 
 html[data-theme="dossier"] .drawer-sheet {
   border-top: 4px solid var(--signal);
-  max-height: min(88svh, 46rem);
+  max-height: min(90dvh, 52rem);
   outline: none;
+}
+
+html[data-theme="dossier"] .drawer-body .panel-pad {
+  padding: 0.95rem 1.15rem;
 }
 
 html[data-theme="dossier"] .drawer-head .info-btn {
@@ -3608,6 +3630,9 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     grid-row: 1;
     justify-self: center;
   }
+  html[data-theme="dossier"] .drawer-sheet {
+    max-height: min(86dvh, 52rem);
+  }
   html[data-theme="dossier"] .legend {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3698,11 +3723,23 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"] .entries td.c-part {
     overflow-wrap: break-word;
   }
+  html[data-theme="dossier"] .drawer-sheet {
+    max-height: min(82dvh, 44rem);
+  }
+  html[data-theme="dossier"] .drawer-head {
+    padding: 0.95rem 1rem 0.7rem;
+  }
+  html[data-theme="dossier"] .drawer-body {
+    padding: 0.9rem 1rem 1.15rem;
+  }
+  html[data-theme="dossier"] .fig-scroll {
+    display: none;
+  }
   html[data-theme="dossier"] .fig-scroll-hint {
-    display: block;
-    font: 500 0.75rem/1.4 var(--mono);
-    color: var(--ink-2);
-    margin-bottom: 0.45rem;
+    display: none;
+  }
+  html[data-theme="dossier"] .legend {
+    margin-top: 0;
   }
 }
 

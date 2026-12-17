@@ -447,9 +447,12 @@
       lastFocus = document.activeElement;
       const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
       document.body.style.paddingRight = sbw ? `${sbw}px` : '';
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
       if (pageShell) pageShell.inert = true;
       if (pageFoot) pageFoot.inert = true;
+      const drawerBody = $('.drawer-body', drawer);
+      if (drawerBody) drawerBody.scrollTop = 0;
       if (drawerSheet) drawerSheet.scrollTop = 0;
       drawer.inert = false;
       drawer.setAttribute('aria-hidden', 'false');
@@ -480,6 +483,7 @@
     const unlock = () => {
       clearTimeout(drawer._lockTimer);
       if (drawer.classList.contains('is-open')) return;
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
     };
