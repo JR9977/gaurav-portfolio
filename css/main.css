@@ -1201,7 +1201,6 @@ html[data-theme="dossier"] .nav-brand {
 
 .m-only,
 .nav-ico,
-.m-nav-text,
 .m-pipeline-tab {
   display: none;
 }
@@ -2405,16 +2404,13 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     box-shadow: inset 0 2px 0 transparent;
     text-align: center;
   }
-  html[data-theme="dossier"][data-mobile-deck="true"] .index .nav-label {
-    display: none;
-  }
   html[data-theme="dossier"][data-mobile-deck="true"] .index .nav-ico {
     display: block;
     width: 16px;
     height: 16px;
     flex-shrink: 0;
   }
-  html[data-theme="dossier"][data-mobile-deck="true"] .index .m-nav-text {
+  html[data-theme="dossier"][data-mobile-deck="true"] .index .nav-label {
     display: block;
     font: 600 0.62rem/1 var(--mono);
     letter-spacing: 0.01em;
@@ -3221,7 +3217,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"][data-mobile-deck="true"] .index a {
     min-height: 2.8rem;
   }
-  html[data-theme="dossier"][data-mobile-deck="true"] .index .m-nav-text {
+  html[data-theme="dossier"][data-mobile-deck="true"] .index .nav-label {
     font-size: 0.56rem;
   }
 }

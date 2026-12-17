@@ -693,6 +693,21 @@ Reply to: ${fields.reply.value.trim()}`;
   const journalRows = $$('.journal-table tbody tr:not(.total)');
   const mRoleTabs = $$('.m-role-tab');
   const mContactBtns = $$('[data-m-contact-btn]');
+  const mobileNavLabels = {
+    nav1: 'Overview',
+    nav2: 'Career',
+    nav3: 'Systems',
+    nav4: 'Stack',
+    nav5: 'Contact'
+  };
+
+  const syncMobileNavLabels = mobile => {
+    $$('.index .nav-label[data-copy]').forEach(el => {
+      const key = el.dataset.copy;
+      const val = mobile ? mobileNavLabels[key] : themePack[key];
+      if (val !== undefined) el.textContent = val;
+    });
+  };
 
   const setAccountSide = (article, side) => {
     if (!article) return;
@@ -793,6 +808,7 @@ Reply to: ${fields.reply.value.trim()}`;
   const syncMobileDeckMode = () => {
     if (isMobileDeck()) {
       document.documentElement.dataset.mobileDeck = 'true';
+      syncMobileNavLabels(true);
       if (mobileDeckActive) return;
       mobileDeckActive = true;
       setMobileRole(0);
@@ -805,6 +821,7 @@ Reply to: ${fields.reply.value.trim()}`;
       return;
     }
     delete document.documentElement.dataset.mobileDeck;
+    syncMobileNavLabels(false);
     if (!mobileDeckActive) return;
     mobileDeckActive = false;
     sections.forEach(sec => sec.classList.remove('is-m-active'));
