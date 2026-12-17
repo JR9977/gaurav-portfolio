@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "lightningcss --minify --targets '>= 0.5%, last 2 versions, not dead' css/main.css -o css/main.min.css && lightningcss --minify --targets '>= 0.5%, last 2 versions, not dead' css/print.css -o css/print.min.css"
+    "build": "lightningcss --minify --targets '>= 0.5%, last 2 versions, not dead' css/main.css -o css/main.min.css && lightningcss --minify --targets '>= 0.5%, last 2 versions, not dead' css/print.css -o css/print.min.css && esbuild js/main.js --minify --outfile=js/main.min.js"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "lightningcss-cli": "^1.30.1"
   }
 }
