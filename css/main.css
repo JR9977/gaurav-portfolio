@@ -1376,6 +1376,13 @@ html[data-theme="portfolio"] ::selection {
   color: #111316;
 }
 
+html[data-theme="portfolio"] .btn:not(.ghost)::selection,
+html[data-theme="portfolio"] .acct-toggle[aria-expanded="true"]::selection,
+html[data-theme="portfolio"] .info-btn[aria-expanded="true"]::selection {
+  background: #0c5449;
+  color: #ffffff;
+}
+
 html[data-theme="portfolio"] [lang="gu"],
 html[data-theme="portfolio"] .gu,
 html[data-theme="portfolio"] .gu-name,
@@ -2549,8 +2556,15 @@ html[data-theme="dossier"] body {
 }
 
 html[data-theme="dossier"] ::selection {
-  background: rgb(22 72 196 / 0.16);
-  color: var(--ink);
+  background: #1648c4;
+  color: #ffffff;
+}
+
+html[data-theme="dossier"] .filter-btn.is-active::selection,
+html[data-theme="dossier"] a.folio:hover::selection,
+html[data-theme="dossier"] .btn:not(.ghost)::selection {
+  background: #11151c;
+  color: #ffffff;
 }
 
 html[data-theme="dossier"]::-webkit-scrollbar-track { background: var(--cloth-deep); }
