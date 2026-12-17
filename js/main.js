@@ -2,7 +2,7 @@
   'use strict';
 
   const CONFIG = {
-    theme: 'portfolio',
+    theme: 'dossier',
     email: 'gaurav.ghoghari@hotmail.com',
     whatsapp: '',
     linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari'
@@ -71,6 +71,65 @@
       footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking.',
       taccountGuide: '<p><strong>Case study structure:</strong> Each entry separates inherited constraints from delivered architecture and production trade-offs.</p><ul><li><strong>Challenge &amp; Scope:</strong> Technical constraints, third-party integrations, and legacy bottlenecks.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP structure, async workers, APIs, and reliability guarantees.</li><li><strong>Stack:</strong> Production languages, frameworks, queues, and hosting environments.</li></ul>'
     },
+    dossier: {
+      themeColor: '#181c21',
+      acctShow: 'Inspect spec',
+      acctHide: 'Collapse spec',
+      nav1: '01 Overview',
+      nav2: '02 Career',
+      nav3: '03 Systems',
+      nav4: '04 Stack',
+      nav5: '05 Contact',
+      spine: 'SPEC GG-BE-04 · BACKEND SYSTEMS · SURAT IN',
+      topLeft: 'Engineering Dossier',
+      topRight: 'Plate 01',
+      heroH1: 'Gaurav Ghoghari',
+      heroRole: 'PHP & Laravel Backend Engineer',
+      openCol1: 'Index',
+      openCol2: 'Summary',
+      openCol3: 'Plate',
+      ditto1: 'Stack',
+      ditto2: 'Systems',
+      ditto3: 'Degree',
+      openRow1Focus: 'Career',
+      openRow3Title: 'Verified production systems',
+      jumpHint: ' Click plate links or press 1–7 to jump.',
+      heroCta: 'Open Inquiry',
+      heroNote: 'Available for backend engineering roles, contract delivery, and system architecture consulting.',
+      journalTitle: 'Experience',
+      journalFolio: 'Plate 02',
+      journalLede: 'Chronological backend engineering record across multi-tenant SaaS, commerce/IPN, and enterprise platforms.',
+      jCol1: 'Period',
+      jCol2: 'Role & Organization',
+      jCol3: 'Plate',
+      jCol4: 'Years',
+      totalLabel: 'Total on record',
+      accountsTitle: 'Systems & Architecture',
+      accountsFolio: 'Plates 03–05',
+      accountsLede: 'Production systems broken down into inherited constraints, delivered architecture, and trade-offs.',
+      aboutBtn: 'Spec legend',
+      fAll: 'All (3)',
+      f3: '03 · SaaS & AI',
+      f4: '04 · Systems & OSS',
+      f5: '05 · Client',
+      fPre3: 'Plate 03 · ',
+      fPre4: 'Plate 04 · ',
+      fPre5: 'Plate 05 · ',
+      tLeft: 'Constraints & Scope',
+      tRight: 'Architecture & Delivery',
+      stackLab: 'Production stack',
+      balanceTitle: 'Technical Stack',
+      balanceFolio: 'Plate 06',
+      balanceLede: 'Production languages, datastores, queues, and integrations cross-referenced to shipped plates.',
+      sgRefCol: 'Plate',
+      contactTitle: 'Open Inquiry',
+      contactFolio: 'Plate 07',
+      contactLede: 'Send a brief note with your role, architecture scope, or timeline. Opens in your mail client or copies cleanly.',
+      msgLab: 'Scope & Notes',
+      submitBtn: 'Dispatch inquiry',
+      footNote: 'Hand-crafted static HTML, CSS & vanilla JS. Zero frameworks, zero tracking. Press 1–7 to jump plates.',
+      taccountGuide: '<p><strong>Specification breakdown:</strong> Each system plate separates inherited constraints from delivered architecture and reliability trade-offs.</p><ul><li><strong>Constraints &amp; Scope:</strong> Technical bottlenecks, external APIs, and legacy constraints.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP design, Redis/Horizon queues, idempotency, and SQL guarantees.</li><li><strong>Production stack:</strong> Verified languages, databases, and deployment infrastructure.</li></ul>'
+    },
     ledger: {
       themeColor: '#7b1a1f',
       acctShow: 'Inspect T-Account',
@@ -80,13 +139,16 @@
 
   const params = new URLSearchParams(location.search);
   const requestedTheme = params.get('theme');
-  const activeTheme = requestedTheme === 'ledger' || requestedTheme === 'portfolio' ? requestedTheme : CONFIG.theme;
+  const activeTheme =
+    requestedTheme === 'ledger' || requestedTheme === 'portfolio' || requestedTheme === 'dossier'
+      ? requestedTheme
+      : CONFIG.theme;
   document.documentElement.dataset.theme = activeTheme;
 
   const themePack = MODE_COPY[activeTheme] || MODE_COPY.ledger;
   const themeMeta = $('meta[name="theme-color"]');
   if (themeMeta && themePack.themeColor) themeMeta.content = themePack.themeColor;
-  if (activeTheme === 'portfolio') {
+  if (activeTheme === 'portfolio' || activeTheme === 'dossier') {
     $$('[data-copy]').forEach(el => {
       const val = themePack[el.dataset.copy];
       if (val !== undefined) el.textContent = val;
@@ -105,7 +167,7 @@
 
   const todayEl = $('#today');
   if (todayEl) {
-    if (activeTheme === 'portfolio' && themePack.openRow1Focus) {
+    if ((activeTheme === 'portfolio' || activeTheme === 'dossier') && themePack.openRow1Focus) {
       todayEl.textContent = themePack.openRow1Focus;
     } else {
       const now = new Date();
@@ -229,6 +291,10 @@
       pinTrigger(btn, () => setAccountOpen(article, !open));
     });
   });
+
+  if (activeTheme === 'dossier') {
+    setAccountOpen($('#acct-3'), true);
+  }
 
   const revealAccount = id => {
     const target = document.getElementById(id);
@@ -636,6 +702,7 @@ Reply to: ${fields.reply.value.trim()}`;
     }
   };
   const stageDetailEl = $('#arch-stage-detail');
+  const inlineStageDetailEl = $('#inline-arch-detail');
   const stageNodes = $$('[data-stage]');
   const setArchStage = n => {
     const spec = stageSpecs[n];
@@ -648,6 +715,10 @@ Reply to: ${fields.reply.value.trim()}`;
     if (stageDetailEl) {
       $('.small', stageDetailEl).textContent = spec.label;
       $('p', stageDetailEl).textContent = spec.text;
+    }
+    if (inlineStageDetailEl) {
+      $('.bp-readout-tag', inlineStageDetailEl).textContent = spec.label;
+      $('p', inlineStageDetailEl).textContent = spec.text;
     }
   };
   stageNodes.forEach(el => {
