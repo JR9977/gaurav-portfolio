@@ -2858,6 +2858,18 @@ html[data-theme="dossier"] .entries td {
   border-bottom: 1px solid rgb(17 21 28 / 0.12);
 }
 
+html[data-theme="dossier"] .entries .sub {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-top: 0.2rem;
+}
+
+html[data-theme="dossier"] .yrs-inline {
+  font: 500 0.75rem/1.4 var(--mono);
+  color: var(--ink-2);
+  margin-top: 0.3rem;
+}
+
 html[data-theme="dossier"] .entries tbody tr:last-child td {
   border-bottom: 0;
 }
@@ -3214,6 +3226,10 @@ html[data-theme="dossier"] .acct-kicker {
   letter-spacing: 0.06em;
 }
 
+html[data-theme="dossier"] .f-pre:empty {
+  display: none;
+}
+
 html[data-theme="dossier"] .f-pre {
   position: static;
   width: auto;
@@ -3291,15 +3307,46 @@ html[data-theme="dossier"] .t > div + div h4 {
   padding-left: 0;
 }
 
+html[data-theme="dossier"] .t li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+html[data-theme="dossier"] .t li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  background: var(--red);
+}
+
+html[data-theme="dossier"] .t li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 html[data-theme="dossier"] .t li + li {
-  margin-top: 0.65rem;
+  margin-top: 0.75rem;
 }
 
 html[data-theme="dossier"] .eng-note {
-  margin-top: 0.85rem;
-  padding-top: 0.7rem;
+  margin-top: 0.95rem;
+  padding: 0.75rem 1rem;
   box-shadow: none;
-  border-top: 1px solid rgb(17 21 28 / 0.1);
+  background: #f2f5fb;
+  border: 1px solid rgb(22 72 196 / 0.22);
+  border-left: 3px solid var(--red);
+  gap: 0.25rem 1.25rem;
+}
+
+html[data-theme="dossier"] .eng-note .eng-copy {
+  font-size: 0.9375rem;
+  line-height: 1.58;
 }
 
 html[data-theme="dossier"] .small {
@@ -3406,7 +3453,8 @@ html[data-theme="dossier"] .field textarea {
   border: 1px solid rgb(17 21 28 / 0.2);
   box-shadow: none;
   padding: 0.5rem 0.75rem;
-  min-height: 2.6rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
 }
 
 html[data-theme="dossier"] .field input[type=text]:focus,
@@ -3712,7 +3760,18 @@ html[data-theme="dossier"] .cloth-foot a:hover {
 
 @media (max-width: 560px) {
   html[data-theme="dossier"] .bp-track {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  html[data-theme="dossier"] .bp-node {
+    padding: 0.65rem 0.7rem;
+    min-height: 4.1rem;
+  }
+  html[data-theme="dossier"] .bp-name {
+    font-size: 0.85rem;
+  }
+  html[data-theme="dossier"] .bp-sub {
+    font-size: 0.72rem;
   }
   html[data-theme="dossier"] .avail-pill::before {
     display: none;
@@ -3741,6 +3800,9 @@ html[data-theme="dossier"] .cloth-foot a:hover {
 }
 
 @media (max-width: 359px) {
+  html[data-theme="dossier"] .bp-track {
+    grid-template-columns: 1fr;
+  }
   html[data-theme="dossier"] .index a {
     white-space: normal;
   }
@@ -3778,6 +3840,11 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     background: transparent !important;
     border-inline: 0 !important;
     box-shadow: none !important;
+  }
+  html[data-theme="dossier"] .eng-note {
+    background: transparent !important;
+    border-inline: 0 !important;
+    border-top: 0 !important;
   }
   html[data-theme="dossier"] .name::before,
   html[data-theme="dossier"] .name::after {

@@ -292,7 +292,7 @@
     });
   });
 
-  if (activeTheme === 'dossier') {
+  if (activeTheme === 'dossier' && window.innerWidth > 820) {
     setAccountOpen($('#acct-3'), true);
   }
 
