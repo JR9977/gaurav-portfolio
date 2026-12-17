@@ -456,15 +456,23 @@
       if (isInstant()) {
         drawer.classList.add('is-open');
         void drawer.offsetHeight;
-        if (closeDrawerBtn) closeDrawerBtn.focus({ preventScroll: true });
+        if (drawerSheet) drawerSheet.focus({ preventScroll: true });
       } else {
         requestAnimationFrame(() => {
           drawer.classList.add('is-open');
           void drawer.offsetHeight;
-          if (closeDrawerBtn) closeDrawerBtn.focus({ preventScroll: true });
+          if (drawerSheet) drawerSheet.focus({ preventScroll: true });
         });
       }
       return;
+    }
+    if (pageShell) pageShell.inert = false;
+    if (pageFoot) pageFoot.inert = false;
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus({ preventScroll: true });
+    }
+    if (document.activeElement && drawer.contains(document.activeElement)) {
+      document.activeElement.blur();
     }
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
@@ -474,9 +482,6 @@
       if (drawer.classList.contains('is-open')) return;
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
-      if (pageShell) pageShell.inert = false;
-      if (pageFoot) pageFoot.inert = false;
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
     };
     if (isInstant()) {
       unlock();
