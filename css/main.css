@@ -3397,8 +3397,13 @@ html[data-theme="dossier"] .sg-row a.folio {
   min-height: 2.75rem;
   height: auto;
   margin-block: 0;
-  border-left: 0;
+  border: 1px solid var(--red-line);
   justify-self: center;
+}
+
+html[data-theme="dossier"] .sg-row a.folio:hover,
+html[data-theme="dossier"] .sg-row a.folio:focus-visible {
+  border-color: var(--red);
 }
 
 html[data-theme="dossier"] .sg-row a.folio::before {
