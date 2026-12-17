@@ -201,6 +201,10 @@
     setTimeout(() => posts.forEach(el => el.classList.add('is-in')), 4000);
   }
 
+  const mobileMq = matchMedia('(max-width: 640px)');
+  const isMobileDeck = () => activeTheme === 'dossier' && mobileMq.matches;
+  let mobileDeckActive = false;
+
   const tabs = $$('.index a');
   const sections = tabs.map(a => $(a.getAttribute('href'))).filter(Boolean);
   const setCurrentTab = id => tabs.forEach(a => {
@@ -210,7 +214,7 @@
   });
 
   const syncActiveTab = () => {
-    if (!sections.length) return;
+    if (isMobileDeck() || !sections.length) return;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
       setCurrentTab(sections[sections.length - 1].id);
       return;
@@ -233,13 +237,27 @@
   };
   addEventListener('scroll', scheduleTabSync, { passive: true });
   addEventListener('resize', scheduleTabSync, { passive: true });
-  addEventListener('hashchange', syncActiveTab);
-  tabs.forEach(a => a.addEventListener('click', () => {
+  addEventListener('hashchange', () => {
+    if (isMobileDeck()) {
+      setMobilePane(location.hash.slice(1) || 'opening');
+      return;
+    }
+    syncActiveTab();
+  });
+  tabs.forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href').slice(1);
-    if (id) setCurrentTab(id);
+    if (!id) return;
+    if (isMobileDeck()) {
+      e.preventDefault();
+      setMobilePane(id);
+      history.replaceState(null, '', `#${id}`);
+      return;
+    }
+    setCurrentTab(id);
   }));
   syncActiveTab();
 
+  const accountsSection = $('#accounts');
   const accountArticles = $$('#accounts .account');
   const acctFilterBtns = $$('[data-acct-filter]');
 
@@ -259,6 +277,7 @@
   };
 
   const applyAccountFilter = target => {
+    if (accountsSection) accountsSection.dataset.mAcct = target;
     acctFilterBtns.forEach(b => {
       const active = b.dataset.acctFilter === target;
       b.classList.toggle('is-active', active);
@@ -267,11 +286,15 @@
     accountArticles.forEach(article => {
       const show = target === 'all' || article.id === target;
       article.hidden = !show;
-      if (target !== 'all' && show) setAccountOpen(article, true);
+      if (target !== 'all' && target !== 'pipeline' && show) setAccountOpen(article, true);
     });
   };
 
   const pinTrigger = (el, fn) => {
+    if (isMobileDeck()) {
+      fn();
+      return;
+    }
     const before = el ? el.getBoundingClientRect().top : 0;
     fn();
     if (!el) return;
@@ -322,8 +345,14 @@
       link.addEventListener('focus', toggleHighlight(true));
       link.addEventListener('blur', toggleHighlight(false));
     }
-    link.addEventListener('click', () => {
+    link.addEventListener('click', e => {
       if (refId.startsWith('acct-')) revealAccount(refId);
+      if (!isMobileDeck()) return;
+      e.preventDefault();
+      if (refId === 'accounts') applyAccountFilter('acct-3');
+      const targetId = link.closest('tr')?.querySelector('td.c-date')?.dataset.copy === 'ditto3' ? 'education' : refId;
+      setMobilePane(targetId);
+      history.replaceState(null, '', `#${targetId === 'education' ? 'education' : refId}`);
     });
   });
 
@@ -399,22 +428,23 @@
     });
   });
 
+  const applySkillFilter = cat => {
+    skillFilterBtns.forEach(b => {
+      const active = b.dataset.skillFilter === cat;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    skillGroups.forEach(group => {
+      const match = cat === 'all' || group.dataset.skillCat === cat;
+      group.hidden = !match;
+      if (cat !== 'all' && match) setDetailsOpen(group, true);
+    });
+    syncExpandAllBtn();
+  };
+
   skillFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      pinTrigger(btn, () => {
-        const cat = btn.dataset.skillFilter;
-        skillFilterBtns.forEach(b => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        skillGroups.forEach(group => {
-          const match = cat === 'all' || group.dataset.skillCat === cat;
-          group.hidden = !match;
-          if (cat !== 'all' && match) setDetailsOpen(group, true);
-        });
-        syncExpandAllBtn();
-      });
+      pinTrigger(btn, () => applySkillFilter(btn.dataset.skillFilter));
     });
   });
 
@@ -520,6 +550,11 @@
     const id = folioMap[e.key];
     const target = id && document.getElementById(id);
     if (!target) return;
+    if (isMobileDeck()) {
+      setMobilePane(id);
+      history.replaceState(null, '', `#${id}`);
+      return;
+    }
     if (id.startsWith('acct-')) revealAccount(id);
     target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     setCurrentTab(id.startsWith('acct-') ? 'accounts' : id);
@@ -648,6 +683,144 @@ Reply to: ${fields.reply.value.trim()}`;
   if (printResumeBtn) {
     printResumeBtn.addEventListener('click', () => window.print());
   }
+
+  const mPrintBtn = $('#m-print-btn');
+  if (mPrintBtn) {
+    mPrintBtn.addEventListener('click', () => window.print());
+  }
+
+  const openAccountSection = $('#open-account');
+  const journalRows = $$('.journal-table tbody tr:not(.total)');
+  const mRoleTabs = $$('.m-role-tab');
+  const mContactBtns = $$('[data-m-contact-btn]');
+
+  const setAccountSide = (article, side) => {
+    if (!article) return;
+    article.dataset.mSide = side;
+    $$('[data-m-side-btn]', article).forEach(btn => {
+      const active = btn.dataset.mSideBtn === side;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  };
+
+  accountArticles.forEach(article => {
+    setAccountSide(article, 'dr');
+    $$('[data-m-side-btn]', article).forEach(btn => {
+      btn.addEventListener('click', () => setAccountSide(article, btn.dataset.mSideBtn));
+    });
+  });
+
+  const setMobileRole = idx => {
+    journalRows.forEach((row, i) => {
+      const active = i === idx;
+      row.classList.toggle('m-role-active', active);
+      const details = $('details.row-more', row);
+      if (details) {
+        const panel = $('.detail-panel', details);
+        details.open = active;
+        details.classList.toggle('is-open', active);
+        if (panel) panel.inert = !active;
+      }
+    });
+    mRoleTabs.forEach((btn, i) => {
+      const active = i === idx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  };
+
+  mRoleTabs.forEach(btn => {
+    btn.addEventListener('click', () => setMobileRole(Number(btn.dataset.roleIdx) || 0));
+  });
+
+  const setMobileContactTab = mode => {
+    if (!openAccountSection) return;
+    openAccountSection.dataset.mContact = mode;
+    mContactBtns.forEach(btn => {
+      const active = btn.dataset.mContactBtn === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  };
+
+  mContactBtns.forEach(btn => {
+    btn.addEventListener('click', () => setMobileContactTab(btn.dataset.mContactBtn));
+  });
+
+  function setMobilePane(targetId) {
+    let paneId = targetId || 'opening';
+    if (paneId.startsWith('acct-')) {
+      applyAccountFilter(paneId);
+      paneId = 'accounts';
+    } else if (paneId === 'education') {
+      paneId = 'open-account';
+      setMobileContactTab('direct');
+    } else if (!sections.some(s => s.id === paneId)) {
+      paneId = 'opening';
+    }
+    sections.forEach(sec => {
+      const active = sec.id === paneId;
+      sec.classList.toggle('is-m-active', active);
+      if (active) {
+        sec.scrollTop = 0;
+        $$('[data-post]', sec).forEach(el => el.classList.add('is-in'));
+      }
+    });
+    setCurrentTab(paneId);
+  }
+
+  $$('#opening .entries.opening tbody tr').forEach(row => {
+    row.addEventListener('click', e => {
+      if (!isMobileDeck() || e.target.closest('a.folio')) return;
+      const link = $('a.folio', row);
+      if (link) link.click();
+    });
+  });
+
+  $$('#opening .action-row a.btn[href^="#"], .cloth-foot a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (!isMobileDeck()) return;
+      const targetId = link.getAttribute('href').slice(1);
+      if (!targetId) return;
+      e.preventDefault();
+      if (targetId === 'open-account') setMobileContactTab('form');
+      setMobilePane(targetId);
+      history.replaceState(null, '', `#${targetId}`);
+    });
+  });
+
+  const syncMobileDeckMode = () => {
+    if (isMobileDeck()) {
+      document.documentElement.dataset.mobileDeck = 'true';
+      if (mobileDeckActive) return;
+      mobileDeckActive = true;
+      setMobileRole(0);
+      accountArticles.forEach(a => setAccountSide(a, 'dr'));
+      applyAccountFilter('acct-3');
+      applySkillFilter('core');
+      setMobileContactTab('form');
+      const hashTarget = location.hash.slice(1) || 'opening';
+      setMobilePane(hashTarget);
+      return;
+    }
+    delete document.documentElement.dataset.mobileDeck;
+    if (!mobileDeckActive) return;
+    mobileDeckActive = false;
+    sections.forEach(sec => sec.classList.remove('is-m-active'));
+    journalRows.forEach(row => row.classList.remove('m-role-active'));
+    applyAccountFilter('all');
+    if (window.innerWidth > 820) setAccountOpen($('#acct-3'), true);
+    applySkillFilter('all');
+    syncActiveTab();
+  };
+
+  if (typeof mobileMq.addEventListener === 'function') {
+    mobileMq.addEventListener('change', syncMobileDeckMode);
+  } else if (typeof mobileMq.addListener === 'function') {
+    mobileMq.addListener(syncMobileDeckMode);
+  }
+  syncMobileDeckMode();
 
   const balanceSection = $('#balance');
   let printSnapshot = null;
