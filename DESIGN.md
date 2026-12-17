@@ -50,6 +50,22 @@ typography:
     fontWeight: 700
     lineHeight: "30px"
     letterSpacing: "0.1em"
+  editorial-display:
+    fontFamily: "'Newsreader', Georgia, serif"
+    fontSize: "3.25rem"
+    fontWeight: 500
+    lineHeight: "1.06"
+    letterSpacing: "-0.025em"
+  editorial-body:
+    fontFamily: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "1.03125rem"
+    fontWeight: 400
+    lineHeight: "1.65"
+  editorial-mono:
+    fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: "1.55"
 rounded:
   none: "0px"
 spacing:
@@ -211,3 +227,7 @@ Each field is a ruled line with a madder label. Radios are square with a filled 
 - **Don't** put an eyebrow or kicker above a heading, or number sections where order carries no information. Folio numbers are cross-references and stay.
 - **Don't** invent employers, metrics, testimonials or project outcomes.
 - **Don't** round corners.
+
+## Editorial Mode (`CONFIG.theme = 'portfolio'`)
+
+In addition to the default Gujarati Bahi-Khata ledger theme (`?theme=ledger`), a single config switch in `js/main.js` renders an unboxed architectural engineering monograph (`#ffffff` ground, `#111316` carbon ink, `#0c5449` Oxford Pine links/focus rings) set in **Newsreader** (display headings), **IBM Plex Sans** (body and UI controls), and **IBM Plex Mono** (tabular durations, dates, and technical specifications).

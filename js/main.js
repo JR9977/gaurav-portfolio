@@ -2,6 +2,7 @@
   'use strict';
 
   const CONFIG = {
+    theme: 'portfolio',
     email: 'gaurav.ghoghari@hotmail.com',
     whatsapp: '',
     linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari'
@@ -9,6 +10,94 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const MODE_COPY = {
+    portfolio: {
+      themeColor: '#111316',
+      acctShow: 'Inspect architecture',
+      acctHide: 'Hide details',
+      nav1: 'Overview',
+      nav2: 'Experience',
+      nav3: 'Projects',
+      nav4: 'Skills',
+      nav5: 'Contact',
+      spine: 'Gaurav Ghoghari · Backend Engineer · Surat',
+      topLeft: 'Portfolio',
+      topRight: 'Overview',
+      heroH1: 'Gaurav Ghoghari',
+      heroRole: 'PHP & Laravel Backend Engineer',
+      openCol1: 'Focus',
+      openCol2: 'Overview',
+      openCol3: 'Section',
+      ditto1: 'Core stack',
+      ditto2: 'Production',
+      ditto3: 'Education',
+      openRow1Focus: 'Experience',
+      openRow3Title: 'Verified production systems',
+      jumpHint: ' Click section links or press 1 to 7 to jump.',
+      heroCta: 'Get in touch',
+      heroNote: 'Available for full-time backend engineering roles, freelance delivery, and technical architecture consulting.',
+      journalTitle: 'Experience',
+      journalFolio: 'Career',
+      journalLede: 'Chronological backend engineering history across SaaS, e-commerce, and enterprise web platforms.',
+      jCol1: 'Period',
+      jCol2: 'Role & Organization',
+      jCol3: 'Projects',
+      jCol4: 'Years',
+      totalLabel: 'Total experience',
+      accountsTitle: 'Selected Work',
+      accountsFolio: 'Projects',
+      accountsLede: 'Core architecture, technical trade-offs, and shipped outcomes across production systems.',
+      aboutBtn: 'Structure guide',
+      fAll: 'All',
+      f3: 'SaaS & AI',
+      f4: 'Systems & Tooling',
+      f5: 'Client Work',
+      fPre3: '',
+      fPre4: '',
+      fPre5: '',
+      tLeft: 'Challenge & Scope',
+      tRight: 'Architecture & Delivery',
+      stackLab: 'Stack',
+      balanceTitle: 'Technical Stack',
+      balanceFolio: 'Capabilities',
+      balanceLede: 'Production technologies organized by layer and mapped directly to shipped systems.',
+      sgRefCol: 'Work',
+      contactTitle: 'Contact',
+      contactFolio: 'Direct',
+      contactLede: 'Send a brief note with your role or project scope. Opens pre-filled in your email app or copies directly.',
+      msgLab: 'Project Details',
+      submitBtn: 'Send message',
+      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking.',
+      taccountGuide: '<p><strong>Case study structure:</strong> Each entry separates inherited constraints from delivered architecture and production trade-offs.</p><ul><li><strong>Challenge &amp; Scope:</strong> Technical constraints, third-party integrations, and legacy bottlenecks.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP structure, async workers, APIs, and reliability guarantees.</li><li><strong>Stack:</strong> Production languages, frameworks, queues, and hosting environments.</li></ul>'
+    },
+    ledger: {
+      themeColor: '#7b1a1f',
+      acctShow: 'Inspect T-Account',
+      acctHide: 'Hide T-Account'
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const requestedTheme = params.get('theme');
+  const activeTheme = requestedTheme === 'ledger' || requestedTheme === 'portfolio' ? requestedTheme : CONFIG.theme;
+  document.documentElement.dataset.theme = activeTheme;
+
+  const themePack = MODE_COPY[activeTheme] || MODE_COPY.ledger;
+  const themeMeta = $('meta[name="theme-color"]');
+  if (themeMeta && themePack.themeColor) themeMeta.content = themePack.themeColor;
+  if (activeTheme === 'portfolio') {
+    $$('[data-copy]').forEach(el => {
+      const val = themePack[el.dataset.copy];
+      if (val !== undefined) el.textContent = val;
+    });
+    $$('[data-html-copy]').forEach(el => {
+      const val = themePack[el.dataset.htmlCopy];
+      if (val !== undefined) el.innerHTML = val;
+    });
+    $$('#accounts .acct-toggle span').forEach(s => { s.textContent = themePack.acctShow; });
+  }
+
   const isStatic = /[?&]static\b/.test(location.search);
   if (isStatic) document.documentElement.classList.add('is-static');
   const reducedMotion =
@@ -16,16 +105,20 @@
 
   const todayEl = $('#today');
   if (todayEl) {
-    const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    todayEl.dateTime = `${yyyy}-${mm}-${dd}`;
-    todayEl.textContent = now.toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    });
+    if (activeTheme === 'portfolio' && themePack.openRow1Focus) {
+      todayEl.textContent = themePack.openRow1Focus;
+    } else {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      todayEl.dateTime = `${yyyy}-${mm}-${dd}`;
+      todayEl.textContent = now.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
   }
 
   const posts = $$('[data-post]');
@@ -97,7 +190,7 @@
     if (!btn || !body) return;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     const span = $('span', btn);
-    if (span) span.textContent = open ? 'Hide T-Account' : 'Inspect T-Account';
+    if (span) span.textContent = open ? themePack.acctHide : themePack.acctShow;
     body.classList.toggle('is-open', open);
     body.setAttribute('aria-hidden', open ? 'false' : 'true');
     body.inert = !open;

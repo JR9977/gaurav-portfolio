@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="portfolio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -33,28 +33,29 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="m-bar" aria-hidden="true"><span>Surat · <span lang="gu">સુરત</span></span><span>Gujarat · <span lang="gu">ગુજરાત</span></span></div>
+<div class="m-bar" aria-hidden="true"><span>Surat<span class="gu-sep" lang="gu"> · સુરત</span></span><span>Gujarat<span class="gu-sep" lang="gu"> · ગુજરાત</span></span></div>
 
 <div class="shell">
 
   <nav class="index" aria-label="Sections">
+    <span class="nav-brand" aria-hidden="true"><span class="avail-dot"></span>Gaurav Ghoghari</span>
     <ul>
-      <li><a href="#opening">Opening</a></li>
-      <li><a href="#journal">Journal</a></li>
-      <li><a href="#accounts">Accounts</a></li>
-      <li><a href="#balance">Skills</a></li>
-      <li><a href="#open-account">Contact</a></li>
+      <li><a href="#opening" data-copy="nav1">Opening</a></li>
+      <li><a href="#journal" data-copy="nav2">Journal</a></li>
+      <li><a href="#accounts" data-copy="nav3">Accounts</a></li>
+      <li><a href="#balance" data-copy="nav4">Skills</a></li>
+      <li><a href="#open-account" data-copy="nav5">Contact</a></li>
     </ul>
   </nav>
 
-  <div class="spine" aria-hidden="true"><span>Gaurav Ghoghari · Ledger · Surat</span></div>
+  <div class="spine" aria-hidden="true"><span data-copy="spine">Gaurav Ghoghari · Ledger · Surat</span></div>
 
   <main id="main" class="leaf">
 
     <section id="opening" class="page" aria-labelledby="h-name">
       <div class="topline" aria-hidden="true">
-        <span>Ledger · <span lang="gu">ખાતાવહી</span></span>
-        <span>Folio 1 · <span lang="gu">પાનું ૧</span></span>
+        <span><span data-copy="topLeft">Ledger</span><span class="gu-sep" lang="gu"> · ખાતાવહી</span></span>
+        <span><span data-copy="topRight">Folio 1</span><span class="gu-sep" lang="gu"> · પાનું ૧</span></span>
       </div>
       <div class="guide-bar">
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="guide-top">
@@ -78,12 +79,13 @@
       <div class="name">
         <span class="margin-no" aria-hidden="true">1</span>
         <div class="name-line">
-          <h1 id="h-name" data-post translate="no" style="--d:0">Gaurav</h1>
+          <h1 id="h-name" data-post translate="no" style="--d:0" data-copy="heroH1">Gaurav</h1>
           <p class="gu-name" lang="gu" data-post style="--d:40">ગૌરવ</p>
         </div>
         <div class="name-side" data-post style="--d:60">
-          <p class="role">Gaurav Ghoghari · PHP Laravel Developer</p>
-          <p class="where">Surat, Gujarat · <span lang="gu">સુરત, ગુજરાત</span></p>
+          <p class="role" data-copy="heroRole">Gaurav Ghoghari · PHP Laravel Developer</p>
+          <p class="where-row"><span class="where">Surat, Gujarat<span class="gu-sep" lang="gu"> · સુરત, ગુજરાત</span></span><span class="avail-pill"><span class="avail-dot" aria-hidden="true"></span>Open to backend roles</span></p>
+          <p class="hero-summary">Backend engineer building modular Laravel SaaS, high-reliability payment webhooks, and multi-provider AI systems.</p>
           <p class="print-meta"><a href="mailto:gaurav.ghoghari@hotmail.com">gaurav.ghoghari@hotmail.com</a> · <a href="https://www.linkedin.com/in/gaurav-ghoghari">linkedin.com/in/gaurav-ghoghari</a></p>
         </div>
       </div>
@@ -91,9 +93,9 @@
       <table class="entries opening" role="table" aria-label="Opening entry">
         <thead role="rowgroup">
           <tr role="row">
-            <th role="columnheader" class="c-date" scope="col">Date <span class="gu" lang="gu">તારીખ</span></th>
-            <th role="columnheader" scope="col">Particulars <span class="gu" lang="gu">વિગત</span></th>
-            <th role="columnheader" class="c-folio" scope="col">Folio <span class="gu" lang="gu">પાનું</span></th>
+            <th role="columnheader" class="c-date" scope="col"><span data-copy="openCol1">Date</span> <span class="gu" lang="gu">તારીખ</span></th>
+            <th role="columnheader" scope="col"><span data-copy="openCol2">Particulars</span> <span class="gu" lang="gu">વિગત</span></th>
+            <th role="columnheader" class="c-folio" scope="col"><span data-copy="openCol3">Folio</span> <span class="gu" lang="gu">પાનું</span></th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -103,25 +105,25 @@
             <td role="cell" class="c-folio"><a class="folio" href="#journal" aria-label="Folio 2, journal">2</a></td>
           </tr>
           <tr role="row" data-post style="--d:140">
-            <td role="cell" class="c-date ditto" aria-label="same date">do.</td>
+            <td role="cell" class="c-date ditto" aria-label="Core stack" data-copy="ditto1">do.</td>
             <td role="cell" class="c-part"><strong translate="no">PHP · Laravel · CodeIgniter 3 · MySQL · PostgreSQL</strong><span class="sub">Filament, Livewire, Redis queues, and REST APIs with React/Next.js frontends where needed.</span></td>
             <td role="cell" class="c-folio"><a class="folio" href="#balance" aria-label="Folio 6, skills">6</a></td>
           </tr>
           <tr role="row" data-post style="--d:190">
-            <td role="cell" class="c-date ditto" aria-label="same date">do.</td>
-            <td role="cell" class="c-part"><strong>Verified production accounts</strong><span class="sub">Multi-tenant SaaS, payment/IPN pipelines, open-source Laravel tooling, and Shopify backends.</span></td>
+            <td role="cell" class="c-date ditto" aria-label="Production work" data-copy="ditto2">do.</td>
+            <td role="cell" class="c-part"><strong data-copy="openRow3Title">Verified production accounts</strong><span class="sub">Multi-tenant SaaS, payment/IPN pipelines, open-source Laravel tooling, and Shopify backends.</span></td>
             <td role="cell" class="c-folio"><a class="folio" href="#accounts" aria-label="Folio 3, accounts">3</a></td>
           </tr>
           <tr role="row" data-post style="--d:240">
-            <td role="cell" class="c-date ditto" aria-label="same date">do.</td>
-            <td role="cell" class="c-part"><strong>BCA · VNSGU Surat (2019–2022)</strong><span class="sub">Sutex Bank College of Computer Applications &amp; Science.<span class="screen-only"> Hover folios or press 1 to 7 to jump.</span></span><span class="sub-short">Sutex Bank College, VNSGU Surat.</span></td>
+            <td role="cell" class="c-date ditto" aria-label="Education" data-copy="ditto3">do.</td>
+            <td role="cell" class="c-part"><strong>BCA · VNSGU Surat (2019–2022)</strong><span class="sub">Sutex Bank College of Computer Applications &amp; Science.<span class="screen-only" data-copy="jumpHint"> Hover folios or press 1 to 7 to jump.</span></span><span class="sub-short">Sutex Bank College, VNSGU Surat.</span></td>
             <td role="cell" class="c-folio"><a class="folio" href="#open-account" aria-label="Folio 7, open an account">7</a></td>
           </tr>
         </tbody>
       </table>
 
       <div class="action-row">
-        <a class="btn" href="#open-account">Open an account
+        <a class="btn" href="#open-account"><span data-copy="heroCta">Open an account</span>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg>
         </a>
         <a class="direct" id="hero-email" href="mailto:gaurav.ghoghari@hotmail.com">gaurav.ghoghari@hotmail.com</a>
@@ -130,25 +132,25 @@
         <a class="direct" id="hero-wa" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
         <button class="direct direct-btn" type="button" id="print-resume">Save PDF</button>
         <span class="hero-copy-status" id="hero-status" role="status" aria-live="polite"></span>
-        <p class="note">Hiring, freelance work, or technical collaboration: write an entry on the last page.</p>
+        <p class="note" data-copy="heroNote">Hiring, freelance work, or technical collaboration: write an entry on the last page.</p>
       </div>
     </section>
 
     <section id="journal" class="page" aria-labelledby="h-journal">
       <header class="page-head" data-post>
         <span class="margin-no" aria-hidden="true">2</span>
-        <h2 id="h-journal">Journal <span class="gu" lang="gu">જર્નલ</span></h2>
-        <span class="folio-no">Folio 2</span>
+        <h2 id="h-journal"><span data-copy="journalTitle">Journal</span> <span class="gu" lang="gu">જર્નલ</span></h2>
+        <span class="folio-no" data-copy="journalFolio">Folio 2</span>
       </header>
-      <p class="lede" data-post>Where the work was done, in date order. Expand any role for project highlights or jump to its folio.</p>
+      <p class="lede" data-post data-copy="journalLede">Where the work was done, in date order. Expand any role for project highlights or jump to its folio.</p>
 
       <table class="entries journal-table" role="table" aria-label="Work journal">
         <thead role="rowgroup">
           <tr role="row">
-            <th role="columnheader" class="c-date" scope="col">Date <span class="gu" lang="gu">તારીખ</span></th>
-            <th role="columnheader" scope="col">Particulars <span class="gu" lang="gu">વિગત</span></th>
-            <th role="columnheader" class="c-folio" scope="col">Folio <span class="gu" lang="gu">પાનું</span></th>
-            <th role="columnheader" class="c-years" scope="col">Years <span class="gu" lang="gu">વર્ષ</span></th>
+            <th role="columnheader" class="c-date" scope="col"><span data-copy="jCol1">Date</span> <span class="gu" lang="gu">તારીખ</span></th>
+            <th role="columnheader" scope="col"><span data-copy="jCol2">Particulars</span> <span class="gu" lang="gu">વિગત</span></th>
+            <th role="columnheader" class="c-folio" scope="col"><span data-copy="jCol3">Folio</span> <span class="gu" lang="gu">પાનું</span></th>
+            <th role="columnheader" class="c-years" scope="col"><span data-copy="jCol4">Years</span> <span class="gu" lang="gu">વર્ષ</span></th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -210,7 +212,7 @@
           </tr>
           <tr role="row" class="total" data-post style="--d:240">
             <td role="cell" class="c-date"></td>
-            <td role="cell" class="c-part double"><span class="small">Total on record<span class="yrs-inline"> · 4+ yrs</span></span></td>
+            <td role="cell" class="c-part double"><span class="small"><span data-copy="totalLabel">Total on record</span><span class="yrs-inline"> · 4+ yrs</span></span></td>
             <td role="cell" class="c-folio double"></td>
             <td role="cell" class="c-years fig double"><strong>4+</strong></td>
           </tr>
@@ -221,18 +223,18 @@
     <section id="accounts" class="page" aria-labelledby="h-accounts">
       <header class="page-head" data-post>
         <span class="margin-no" aria-hidden="true">3–5</span>
-        <h2 id="h-accounts">Accounts <span class="gu" lang="gu">ખાતું</span></h2>
-        <span class="folio-no">Folios 3 – 5</span>
+        <h2 id="h-accounts"><span data-copy="accountsTitle">Accounts</span> <span class="gu" lang="gu">ખાતું</span></h2>
+        <span class="folio-no" data-copy="accountsFolio">Folios 3 – 5</span>
       </header>
       <div class="lede-row" data-post>
-        <p class="lede">Each project group is summarized first. Select any account to open its full T-account breakdown.</p>
+        <p class="lede" data-copy="accountsLede">Each project group is summarized first. Select any account to open its full T-account breakdown.</p>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="guide-taccount">
-          <span class="info-i" aria-hidden="true">i</span> About ઉધાર &amp; જમા
+          <span class="info-i" aria-hidden="true">i</span> <span data-copy="aboutBtn">About ઉધાર &amp; જમા</span>
         </button>
       </div>
       <div class="info-panel" id="guide-taccount" aria-hidden="true" inert>
         <div class="panel-clip">
-          <div class="panel-pad">
+          <div class="panel-pad" data-html-copy="taccountGuide">
             <p><strong>T-account layout explained:</strong> Traditional accounting separates every account into two sides so responsibilities and outcomes are crystal clear.</p>
             <ul>
               <li><strong>Taken on · ઉધાર (Debit):</strong> The technical constraints, business requirements, or legacy bugs inherited on the project.</li>
@@ -245,10 +247,10 @@
 
       <div class="acct-toolbar" data-post>
         <div class="filter-group" role="group" aria-label="Filter accounts">
-          <button class="filter-btn is-active" type="button" data-acct-filter="all" aria-pressed="true">All (3)</button>
-          <button class="filter-btn" type="button" data-acct-filter="acct-3" aria-pressed="false">3 · SaaS &amp; AI</button>
-          <button class="filter-btn" type="button" data-acct-filter="acct-4" aria-pressed="false">4 · Systems &amp; Tools</button>
-          <button class="filter-btn" type="button" data-acct-filter="acct-5" aria-pressed="false">5 · Client</button>
+          <button class="filter-btn is-active" type="button" data-acct-filter="all" aria-pressed="true" data-copy="fAll">All (3)</button>
+          <button class="filter-btn" type="button" data-acct-filter="acct-3" aria-pressed="false" data-copy="f3">3 · SaaS &amp; AI</button>
+          <button class="filter-btn" type="button" data-acct-filter="acct-4" aria-pressed="false" data-copy="f4">4 · Systems &amp; Tools</button>
+          <button class="filter-btn" type="button" data-acct-filter="acct-5" aria-pressed="false" data-copy="f5">5 · Client</button>
         </div>
       </div>
 
@@ -257,7 +259,7 @@
           <span class="margin-no" aria-hidden="true">3</span>
           <div class="account-title-wrap">
             <span class="acct-kicker">PlusInfoLab · <span class="nowrap">Aug 2025 – Present</span></span>
-            <h3><span class="f-pre">Folio&nbsp;3 · </span> ViralRevenueAI, TeleCash AI &amp; Commerce SaaS</h3>
+            <h3><span class="f-pre" data-copy="fPre3">Folio&nbsp;3 · </span> ViralRevenueAI, TeleCash AI &amp; Commerce SaaS</h3>
           </div>
           <button class="acct-toggle" type="button" aria-expanded="false" aria-controls="acct-3-body">
             <span>Inspect T-Account</span>
@@ -284,14 +286,14 @@
           <div class="panel-clip">
             <div class="t">
               <div>
-                <h4>Taken on <span class="gu" lang="gu">ઉધાર</span></h4>
+                <h4><span data-copy="tLeft">Taken on</span> <span class="gu" lang="gu">ઉધાર</span></h4>
                 <ul>
                   <li>Multi-provider AI &amp; voice generation (OpenAI, Claude, Gemini, ElevenLabs, HeyGen, Sarvam, Deepgram) tied to credit accounting.</li>
                   <li>Subscription billing, affiliate tracking, Delhivery shipping webhooks, and IPN flows across Stripe, Razorpay, PayPal, Cashfree, and JVZoo.</li>
                 </ul>
               </div>
               <div>
-                <h4>Delivered <span class="gu" lang="gu">જમા</span></h4>
+                <h4><span data-copy="tRight">Delivered</span> <span class="gu" lang="gu">જમા</span></h4>
                 <ul>
                   <li>Modular Laravel (v10–v13) backends with Passport/Sanctum auth, RBAC, Filament &amp; Livewire optimization, and PostgreSQL/MySQL fixes.</li>
                   <li>Async Redis/Horizon queues, Laravel Reverb real-time streams, Plivo/FreeSWITCH voice hooks, daily backups, and credit-refund safeguards.</li>
@@ -299,7 +301,7 @@
               </div>
             </div>
             <div class="eng-note"><span class="small">Reliability · decision</span><span class="eng-copy">Long-running AI generations &amp; signed payment webhooks run asynchronously on Redis/Horizon with HMAC verification, idempotency keys, and atomic SQL credit-refund safeguards.</span></div>
-            <div class="balance"><span class="small">Balance · stack</span><span class="stack" translate="no">PHP 8.1–8.5 · Laravel 10–13 · PostgreSQL · MySQL · Redis · Filament · Livewire · Stripe · Razorpay</span></div>
+            <div class="balance"><span class="small" data-copy="stackLab">Balance · stack</span><span class="stack" translate="no">PHP 8.1–8.5 · Laravel 10–13 · PostgreSQL · MySQL · Redis · Filament · Livewire · Stripe · Razorpay</span></div>
           </div>
         </div>
       </article>
@@ -309,7 +311,7 @@
           <span class="margin-no" aria-hidden="true">4</span>
           <div class="account-title-wrap">
             <span class="acct-kicker">Enterprise &amp; OSS · <span class="nowrap">2025 – 2026</span></span>
-            <h3><span class="f-pre">Folio&nbsp;4 · </span> Domain Systems &amp; Developer Tooling</h3>
+            <h3><span class="f-pre" data-copy="fPre4">Folio&nbsp;4 · </span> Domain Systems &amp; Developer Tooling</h3>
           </div>
           <button class="acct-toggle" type="button" aria-expanded="false" aria-controls="acct-4-body">
             <span>Inspect T-Account</span>
@@ -328,14 +330,14 @@
           <div class="panel-clip">
             <div class="t">
               <div>
-                <h4>Taken on <span class="gu" lang="gu">ઉધાર</span></h4>
+                <h4><span data-copy="tLeft">Taken on</span> <span class="gu" lang="gu">ઉધાર</span></h4>
                 <ul>
                   <li>ABHA/Aadhaar/barcode lab workflows (AlgoPath), WhatsApp &amp; MCP patient booking (DFD), Fireflies meeting sync (CRM), and LMS panels (Meipadam).</li>
                   <li>Slow production debugging across Laravel logs, N+1 queries, and failed queues, plus high per-video API costs in social automation.</li>
                 </ul>
               </div>
               <div>
-                <h4>Delivered <span class="gu" lang="gu">જમા</span></h4>
+                <h4><span data-copy="tRight">Delivered</span> <span class="gu" lang="gu">જમા</span></h4>
                 <ul>
                   <li>Role-gated Filament &amp; Inertia/React/TypeScript modules, MCP booking tools, OpenAPI specs, and SQLite/Excel MSME search (FlowgenixBot).</li>
                   <li>IncidentLens (Rust diagnostic CLI &amp; Ratatui TUI with SHA-256 log fingerprinting) and PHP Video Automator (FFmpeg MP4 Composer package).</li>
@@ -343,7 +345,7 @@
               </div>
             </div>
             <div class="eng-note"><span class="small">Engineering · trade-off</span><span class="eng-copy">Moved media assembly to local PHP/FFmpeg pipelines to lower per-video API costs, and built Rust SHA-256 log grouping in IncidentLens for instant production error triage.</span></div>
-            <div class="balance"><span class="small">Balance · stack</span><span class="stack" translate="no">Rust · PHP 8.1+ · Laravel · React · Next.js · TypeScript · Inertia.js · FFmpeg · MCP · PHPUnit</span></div>
+            <div class="balance"><span class="small" data-copy="stackLab">Balance · stack</span><span class="stack" translate="no">Rust · PHP 8.1+ · Laravel · React · Next.js · TypeScript · Inertia.js · FFmpeg · MCP · PHPUnit</span></div>
           </div>
         </div>
       </article>
@@ -353,7 +355,7 @@
           <span class="margin-no" aria-hidden="true">5</span>
           <div class="account-title-wrap">
             <span class="acct-kicker">Venner &amp; Webpixa · <span class="nowrap">Jul 2022 – Jun 2025</span></span>
-            <h3><span class="f-pre">Folio&nbsp;5 · </span> Weldit, Securify &amp; Client Systems</h3>
+            <h3><span class="f-pre" data-copy="fPre5">Folio&nbsp;5 · </span> Weldit, Securify &amp; Client Systems</h3>
           </div>
           <button class="acct-toggle" type="button" aria-expanded="false" aria-controls="acct-5-body">
             <span>Inspect T-Account</span>
@@ -372,14 +374,14 @@
           <div class="panel-clip">
             <div class="t">
               <div>
-                <h4>Taken on <span class="gu" lang="gu">ઉધાર</span></h4>
+                <h4><span data-copy="tLeft">Taken on</span> <span class="gu" lang="gu">ઉધાર</span></h4>
                 <ul>
                   <li>Multi-tenant user roles and project modules for Weldit, plus IP/country access blocking for Securify Shopify App.</li>
                   <li>Bug backlogs, slow MySQL queries, and live releases across Twenty Times Two, Accumedic, Restaurant POS, and Captain Audit.</li>
                 </ul>
               </div>
               <div>
-                <h4>Delivered <span class="gu" lang="gu">જમા</span></h4>
+                <h4><span data-copy="tRight">Delivered</span> <span class="gu" lang="gu">જમા</span></h4>
                 <ul>
                   <li>Laravel (v8–v10), CodeIgniter 3, and Core PHP features, REST APIs, queue workers, and Shopify API integrations.</li>
                   <li>MySQL query optimization for high-traffic tables and live server deployments on Hostinger and Contabo.</li>
@@ -387,7 +389,7 @@
               </div>
             </div>
             <div class="eng-note"><span class="small">Maintainability · outcome</span><span class="eng-copy">Tuned slow MySQL reporting indexes, isolated multi-tenant client permissions cleanly across Weldit &amp; Securify, and kept legacy CodeIgniter 3 modules cleanly patchable.</span></div>
-            <div class="balance"><span class="small">Balance · stack</span><span class="stack" translate="no">PHP · Laravel 8–10 · CodeIgniter 3 · MySQL · Shopify API · Hostinger · Contabo</span></div>
+            <div class="balance"><span class="small" data-copy="stackLab">Balance · stack</span><span class="stack" translate="no">PHP · Laravel 8–10 · CodeIgniter 3 · MySQL · Shopify API · Hostinger · Contabo</span></div>
           </div>
         </div>
       </article>
@@ -396,10 +398,10 @@
     <section id="balance" class="page" aria-labelledby="h-balance">
       <header class="page-head" data-post>
         <span class="margin-no" aria-hidden="true">6</span>
-        <h2 id="h-balance">Trial balance <span class="gu" lang="gu">કાચું સરવૈયું</span></h2>
-        <span class="folio-no">Folio 6</span>
+        <h2 id="h-balance"><span data-copy="balanceTitle">Trial balance</span> <span class="gu" lang="gu">કાચું સરવૈયું</span></h2>
+        <span class="folio-no" data-copy="balanceFolio">Folio 6</span>
       </header>
-      <p class="lede" data-post>Organized by domain so you can scan core skills first and open full tool details only when needed.</p>
+      <p class="lede" data-post data-copy="balanceLede">Organized by domain so you can scan core skills first and open full tool details only when needed.</p>
 
       <div class="acct-toolbar" data-post>
         <div class="filter-group" role="group" aria-label="Filter skill categories">
@@ -412,7 +414,7 @@
       </div>
 
       <div class="skill-groups" data-post>
-        <div class="sg-colhead" aria-hidden="true"><span>Capability</span><span>Stack &amp; Production Usage</span><span>Folio</span></div>
+        <div class="sg-colhead" aria-hidden="true"><span>Capability</span><span>Stack &amp; Production Usage</span><span data-copy="sgRefCol">Folio</span></div>
         <details class="skill-group is-open" data-skill-cat="core" open>
           <summary>
             <span class="sg-title">Backend &amp; Frameworks</span>
@@ -494,10 +496,10 @@
     <section id="open-account" class="page" aria-labelledby="h-open">
       <header class="page-head" data-post>
         <span class="margin-no" aria-hidden="true">7</span>
-        <h2 id="h-open">Open an account <span class="gu" lang="gu">ખાતું ખોલો</span></h2>
-        <span class="folio-no">Folio 7</span>
+        <h2 id="h-open"><span data-copy="contactTitle">Open an account</span> <span class="gu" lang="gu">ખાતું ખોલો</span></h2>
+        <span class="folio-no" data-copy="contactFolio">Folio 7</span>
       </header>
-      <p class="lede" data-post>Fill in the entry. It opens your email app with the message written, or you can copy it.</p>
+      <p class="lede" data-post data-copy="contactLede">Fill in the entry. It opens your email app with the message written, or you can copy it.</p>
 
       <form id="entry" class="form" novalidate data-post>
         <div class="field">
@@ -524,14 +526,14 @@
           </div>
         </div>
         <div class="field">
-          <label for="f-msg">Particulars</label>
+          <label for="f-msg" data-copy="msgLab">Particulars</label>
           <div>
             <textarea id="f-msg" name="msg" required aria-describedby="e-msg" placeholder="Tell me briefly about the role, project, or timeline…"></textarea>
             <div class="error" id="e-msg" role="alert"></div>
           </div>
         </div>
         <div class="form-actions">
-          <button class="btn" type="submit">Post the entry
+          <button class="btn" type="submit"><span data-copy="submitBtn">Post the entry</span>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg>
           </button>
           <button class="btn ghost" type="button" id="copy">Copy as text</button>
@@ -580,14 +582,14 @@
           <title id="fig31">System flow: Client request or signed webhook enters, passes auth and RBAC guard, runs AI or billing jobs on Redis queues, and commits atomically to SQL with Reverb real-time updates.</title>
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M1 1l8 4-8 4z" fill="#a3221b" stroke="none"/>
+              <path d="M1 1l8 4-8 4z" fill="var(--red)" stroke="none"/>
             </marker>
           </defs>
-          <path d="M188 85h40M416 85h40M644 85h40" stroke="#a3221b" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+          <path d="M188 85h40M416 85h40M644 85h40" stroke="var(--red)" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
           <g class="arch-stage is-selected" data-stage="1" tabindex="0" role="button" aria-pressed="true" aria-label="Stage 1: Client or Webhook ingress">
             <rect x="4" y="48" width="184" height="74"/>
-            <path d="M96 48 C96 30 82 22 68 16" stroke="#a3221b" stroke-width="1.5"/>
-            <text x="50" y="18" fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">1</text>
+            <path d="M96 48 C96 30 82 22 68 16" stroke="var(--red)" stroke-width="1.5"/>
+            <text x="50" y="18" fill="var(--red)" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">1</text>
             <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" text-anchor="middle">
               <text x="96" y="79" font-size="15" font-weight="700">Client / Webhook</text>
               <text x="96" y="102" font-size="12.5" fill="#3a4256">Web request or IPN</text>
@@ -595,8 +597,8 @@
           </g>
           <g class="arch-stage" data-stage="2" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 2: Auth and Guard">
             <rect x="232" y="48" width="184" height="74"/>
-            <path d="M324 48 C324 30 310 22 296 16" stroke="#a3221b" stroke-width="1.5"/>
-            <text x="278" y="18" fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">2</text>
+            <path d="M324 48 C324 30 310 22 296 16" stroke="var(--red)" stroke-width="1.5"/>
+            <text x="278" y="18" fill="var(--red)" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">2</text>
             <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" text-anchor="middle">
               <text x="324" y="79" font-size="15" font-weight="700">Auth &amp; Guard</text>
               <text x="324" y="102" font-size="12.5" fill="#3a4256">Token, HMAC &amp; RBAC</text>
@@ -604,8 +606,8 @@
           </g>
           <g class="arch-stage" data-stage="3" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 3: Redis Queue">
             <rect x="460" y="48" width="184" height="74"/>
-            <path d="M552 122 C552 142 538 150 524 156" stroke="#a3221b" stroke-width="1.5"/>
-            <text x="506" y="166" fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">3</text>
+            <path d="M552 122 C552 142 538 150 524 156" stroke="var(--red)" stroke-width="1.5"/>
+            <text x="506" y="166" fill="var(--red)" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">3</text>
             <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" text-anchor="middle">
               <text x="552" y="79" font-size="15" font-weight="700">Redis Queue</text>
               <text x="552" y="102" font-size="12.5" fill="#3a4256">AI, FFmpeg &amp; billing</text>
@@ -613,8 +615,8 @@
           </g>
           <g class="arch-stage" data-stage="4" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 4: SQL and Reverb">
             <rect x="688" y="48" width="188" height="74"/>
-            <path d="M782 122 C782 142 768 150 754 156" stroke="#a3221b" stroke-width="1.5"/>
-            <text x="736" y="166" fill="#a3221b" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">4</text>
+            <path d="M782 122 C782 142 768 150 754 156" stroke="var(--red)" stroke-width="1.5"/>
+            <text x="736" y="166" fill="var(--red)" stroke="none" font-family="Archivo, sans-serif" font-size="20" font-weight="800" font-stretch="80%">4</text>
             <g fill="currentColor" stroke="none" font-family="Hind Vadodara, sans-serif" text-anchor="middle">
               <text x="782" y="79" font-size="15" font-weight="700">SQL + Reverb</text>
               <text x="782" y="102" font-size="12.5" fill="#3a4256">Atomic commit &amp; push</text>
@@ -648,8 +650,8 @@
 </div>
 
 <footer class="cloth-foot">
-  <p>Written by hand in HTML, CSS and a little JavaScript. No frameworks, no trackers. Press 1 to 7 to turn to a folio.</p>
-  <p>Surat, Gujarat · <span lang="gu">સુરત, ગુજરાત</span><span class="foot-sep" aria-hidden="true"> · </span><a href="#opening">↑ Back to top</a></p>
+  <p data-copy="footNote">Written by hand in HTML, CSS and a little JavaScript. No frameworks, no trackers. Press 1 to 7 to turn to a folio.</p>
+  <p>Surat, Gujarat<span class="gu-sep" lang="gu"> · સુરત, ગુજરાત</span><span class="foot-sep" aria-hidden="true"> · </span><a href="#opening">↑ Back to top</a></p>
 </footer>
 
 <script src="js/main.js" defer></script>
