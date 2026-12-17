@@ -1116,7 +1116,7 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   .small-btn { white-space: normal; min-height: calc(var(--rl) * 2 - 12px); height: calc(var(--rl) * 2 - 12px); margin-block: 6px; font-size: 0.8125rem; line-height: 1.15; padding: 0 0.75rem; text-align: left; }
 }
 
-.print-meta, .sg-colhead, .nav-brand, .avail-pill, .hero-summary, .dossier-titleblock, .dossier-blueprint { display: none; }
+.print-meta, .sg-colhead, .nav-brand, .avail-pill, .hero-summary, .dossier-blueprint { display: none; }
 .sg-colhead { padding: 0.5rem 0.75rem; }
 .where-row { margin: 0; }
 
@@ -2667,50 +2667,6 @@ html[data-theme="dossier"] .index a[aria-current="true"] {
   box-shadow: inset -4px 0 0 var(--signal);
 }
 
-html[data-theme="dossier"] .dossier-titleblock {
-  display: grid;
-  grid-template-columns: auto minmax(max-content, 1fr) auto;
-  align-items: stretch;
-  border: 1px solid rgb(22 72 196 / 0.3);
-  background: rgb(255 255 255 / 0.78);
-  margin-bottom: 1.75rem;
-}
-
-html[data-theme="dossier"] .dt-cell {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.85rem;
-  min-height: 2.5rem;
-  min-width: 0;
-}
-
-html[data-theme="dossier"] .dt-cell + .dt-cell {
-  border-left: 1px solid rgb(22 72 196 / 0.22);
-}
-
-html[data-theme="dossier"] .dt-k {
-  font: 500 0.75rem/1 var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-html[data-theme="dossier"] .dt-v {
-  font: 500 0.75rem/1.2 var(--mono);
-  color: var(--ink);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-html[data-theme="dossier"] .dt-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #0b5d40;
-  font-weight: 600;
-}
-
 html[data-theme="dossier"] .avail-dot {
   display: inline-block;
   width: 7px;
@@ -3664,16 +3620,6 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   }
 }
 
-@media (max-width: 680px) {
-  html[data-theme="dossier"] .dossier-titleblock {
-    grid-template-columns: 1fr;
-  }
-  html[data-theme="dossier"] .dt-cell + .dt-cell {
-    border-left: 0;
-    border-top: 1px solid rgb(22 72 196 / 0.22);
-  }
-}
-
 @media (max-width: 640px) {
   html[data-theme="dossier"] .t {
     grid-template-columns: 1fr;
@@ -3725,6 +3671,8 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"] .entries .c-date {
     width: 5.25rem;
     font-size: 0.75rem;
+    overflow-wrap: normal;
+    word-break: normal;
   }
   html[data-theme="dossier"] .journal-table .c-date {
     width: 5.75rem;
@@ -3769,24 +3717,18 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"] .avail-pill::before {
     display: none;
   }
-  html[data-theme="dossier"] .dt-v {
-    white-space: normal;
-  }
 }
 
 @media (max-width: 420px) {
   html[data-theme="dossier"] .leaf {
     padding: 1rem 0.75rem 1.75rem;
   }
-  html[data-theme="dossier"] .dt-cell {
-    padding: 0.45rem 0.65rem;
-  }
   html[data-theme="dossier"] .entries th,
   html[data-theme="dossier"] .entries td {
     padding: 0.55rem 0.35rem;
   }
   html[data-theme="dossier"] .entries .c-date {
-    width: 4.5rem;
+    width: 4.85rem;
   }
   html[data-theme="dossier"] .journal-table .c-date {
     width: 4.9rem;
@@ -3812,7 +3754,6 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"] body {
     background: #ffffff !important;
   }
-  html[data-theme="dossier"] .dossier-titleblock,
   html[data-theme="dossier"] .dossier-blueprint,
   html[data-theme="dossier"] .leaf::before,
   html[data-theme="dossier"] .avail-pill,
