@@ -4,7 +4,6 @@
   const CONFIG = {
     theme: 'dossier',
     email: 'gaurav.ghoghari@hotmail.com',
-    whatsapp: '',
     linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari',
     cv: 'https://drive.google.com/file/d/1mmVHmPw_fAtRwGSetImnsphO8V_LpX9Q/view?usp=sharing'
   };
@@ -638,20 +637,6 @@ Reply to: ${fields.reply.value.trim()}`;
         }
       });
     }
-
-    const waBtn = $('#wa');
-    if (waBtn && CONFIG.whatsapp) {
-      waBtn.hidden = false;
-      waBtn.addEventListener('click', () => {
-        if (!validate()) return;
-        const { body } = compose();
-        window.open(
-          `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(body)}`,
-          '_blank',
-          'noopener,noreferrer'
-        );
-      });
-    }
   }
 
   const heroEmail = $('#hero-email');
@@ -935,14 +920,6 @@ Reply to: ${fields.reply.value.trim()}`;
   if (contactEmail) {
     contactEmail.href = `mailto:${CONFIG.email}`;
     contactEmail.textContent = CONFIG.email;
-  }
-
-  const heroWa = $('#hero-wa');
-  if (heroWa && CONFIG.whatsapp) {
-    heroWa.hidden = false;
-    heroWa.href = `https://wa.me/${CONFIG.whatsapp}`;
-    heroWa.target = '_blank';
-    heroWa.rel = 'noopener noreferrer';
   }
 
   const linkedinEl = $('#c-linkedin');

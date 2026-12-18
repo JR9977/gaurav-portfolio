@@ -14,11 +14,11 @@ The default **Spec Pad** (`dossier`) layout pairs an engineering graph-pad aesth
 
 | Shortcut | Section | Purpose |
 | --- | --- | --- |
-| **1** | **Overview** (`#opening`) | Role summary, location, availability, core stack table, and quick actions (`Copy email`, `LinkedIn`, `WhatsApp`, `Save PDF`) |
+| **1** | **Overview** (`#opening`) | Role summary, location, availability, core stack table, and quick actions (`Copy email`, `LinkedIn`, `CV`, `Save PDF`) |
 | **2** | **Career** (`#journal`) | Chronological work history across PlusInfoLab, Freelance, Venner Infotech, and Webpixa Solution with expandable highlights |
 | **3–5** | **Projects & Architecture** (`#accounts`) | Interactive 4-stage request lifecycle diagram (`Client / Webhook → Auth & Guard → Redis Queue → SQL + Reverb`), filterable project groups, and two-column constraints vs. delivery breakdowns |
 | **6** | **Technical Stack** (`#balance`) | Filterable capabilities matrix (`Backend & DB`, `Payments & AI`, `Frontend & Infra`) cross-referenced to shipped projects |
-| **7** | **Contact** (`#open-account`) | Validated inquiry composer (`mailto:`, clipboard copy, WhatsApp) and direct contact details |
+| **7** | **Contact** (`#open-account`) | Validated inquiry composer (`mailto:`, clipboard copy) and direct contact details |
 
 ### Code-Level Theme Configuration
 
