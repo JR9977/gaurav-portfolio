@@ -534,6 +534,8 @@
       history.back();
     } else if (fromHistory) {
       pushedDrawerState = false;
+    } else if (location.hash === '#arch-drawer') {
+      history.replaceState(null, '', isMobileDeck() ? '#accounts' : location.pathname + location.search);
     }
     const unlock = () => {
       clearTimeout(drawer._lockTimer);
@@ -568,6 +570,7 @@
     if (!drawer) return;
     const isOpen = drawer.classList.contains('is-open');
     if (location.hash === '#arch-drawer' && !isOpen) {
+      if (isMobileDeck()) setMobilePane('accounts');
       setDrawer(true, true);
     } else if (location.hash !== '#arch-drawer' && isOpen) {
       setDrawer(false, true);
@@ -1006,7 +1009,9 @@ Reply to: ${fields.reply.value.trim()}`;
 
   function setMobilePane(targetId) {
     let paneId = targetId || 'opening';
-    if (paneId.startsWith('acct-')) {
+    if (paneId === 'arch-drawer') {
+      paneId = 'accounts';
+    } else if (paneId.startsWith('acct-')) {
       applyAccountFilter(paneId);
       paneId = 'accounts';
     } else if (paneId === 'education') {

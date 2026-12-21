@@ -2497,6 +2497,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     border: 1px solid rgb(17 21 28 / 0.14);
   }
   html[data-theme="dossier"][data-mobile-deck="true"] .m-pdf-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.28rem;
@@ -2509,6 +2510,11 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     letter-spacing: 0.05em;
     text-transform: uppercase;
     cursor: pointer;
+  }
+  html[data-theme="dossier"][data-mobile-deck="true"] .m-pdf-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px -6px;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] .m-pdf-btn svg {
     width: 12px;
@@ -3095,7 +3101,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   }
   html[data-theme="dossier"][data-mobile-deck="true"] .m-ta-btn,
   html[data-theme="dossier"][data-mobile-deck="true"] .m-contact-btn {
-    min-height: 2.35rem;
+    min-height: 2.75rem;
     padding: 0.3rem 0.45rem;
     border: 1px solid rgb(22 72 196 / 0.24);
     background: var(--leaf);
@@ -3292,12 +3298,12 @@ html[data-theme="dossier"] .cloth-foot a:hover {
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions button[type="submit"] {
     grid-column: 1 / -1;
     justify-content: center;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions .btn.ghost {
     grid-column: 1 / -1;
     justify-content: center;
-    min-height: 2.35rem;
+    min-height: 2.75rem;
     font-size: 0.75rem;
     padding: 0.45rem 0.75rem;
   }
