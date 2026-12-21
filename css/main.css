@@ -951,6 +951,7 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
 .form-actions .btn { margin-block: calc((var(--rl) * 2 - 2.75rem) / 2); }
 .status:empty { display: none; }
 .status { font-weight: 600; color: var(--ink-2); flex-basis: 100%; }
+.hp-check { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .btn[disabled] { opacity: 0.65; cursor: wait; }
 
 .toast-region {

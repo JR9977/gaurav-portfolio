@@ -667,10 +667,14 @@ Reply to: ${fields.reply.value.trim()}`;
       if (submitLabel) submitLabel.textContent = 'Sending…';
       say('Sending your message…');
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             access_key: CONFIG.web3formsKey,
             subject,
@@ -678,11 +682,16 @@ Reply to: ${fields.reply.value.trim()}`;
             name: fields.name.value.trim(),
             reply_to: fields.reply.value.trim(),
             kind,
-            message: fields.msg.value.trim()
+            message: fields.msg.value.trim(),
+            botcheck: Boolean(form.querySelector('[name="botcheck"]')?.checked)
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed');
+        if (!res.ok || !data.success) {
+          const err = new Error(data.message || 'Submission failed');
+          err.status = res.status;
+          throw err;
+        }
 
         form.reset();
         Object.values(fields).forEach(el => el && el.setAttribute('aria-invalid', 'false'));
@@ -693,16 +702,18 @@ Reply to: ${fields.reply.value.trim()}`;
           message: 'Thanks for reaching out — I will get back to you shortly.'
         });
         if (window.clarity) window.clarity('event', 'submit_contact_form_success');
-      } catch {
-        say('Could not send directly. Opening your email app…');
+      } catch (err) {
+        const isQuota = err?.status === 429;
+        say('Opening your email app. If nothing opens, use Copy as text.');
         showToast({
-          type: 'error',
-          title: 'Direct send failed',
-          message: 'Opening your email app as fallback, or use Copy as text.'
+          type: isQuota ? 'info' : 'error',
+          title: isQuota ? 'Opening your email app' : 'Direct send failed',
+          message: 'Your inquiry is pre-filled in your email app, or use Copy as text.'
         });
         if (window.clarity) window.clarity('event', 'submit_contact_form_error');
         location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.setAttribute('aria-busy', 'false');
@@ -1057,6 +1068,18 @@ Reply to: ${fields.reply.value.trim()}`;
     const val = utmParams.get(key);
     if (val) window.clarity('set', key, val.slice(0, 64));
   });
+
+  const explicitSource = (utmParams.get('ref') || utmParams.get('utm_source') || '').toLowerCase();
+  const refHost = (() => {
+    try { return document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; }
+    catch { return ''; }
+  })();
+  const sourceChannel = explicitSource
+    || (refHost.includes('linkedin') ? 'linkedin'
+      : refHost.includes('github') ? 'github'
+        : refHost.includes('google') ? 'google'
+          : refHost || 'direct');
+  window.clarity('set', 'source_channel', sourceChannel.slice(0, 64));
 
   let lastTrackedView = location.pathname + location.hash;
   const trackVirtualView = () => {
