@@ -564,7 +564,13 @@
 
   const form = $('#entry');
   const statusEl = $('#status');
-  const say = msg => { if (statusEl) statusEl.textContent = msg; };
+  const say = msg => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    if (msg && window.innerWidth <= 640) {
+      requestAnimationFrame(() => statusEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    }
+  };
 
   let toastRegion = null;
   const TOAST_ICONS = {

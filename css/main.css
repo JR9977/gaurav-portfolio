@@ -1018,10 +1018,14 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
 
 @media (max-width: 640px) {
   .toast-region {
-    left: 1rem;
-    right: 1rem;
-    bottom: 4.5rem;
+    top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
     max-width: none;
+  }
+  html[data-mobile-deck="true"] .toast-region {
+    top: calc(env(safe-area-inset-top, 0px) + 3.4rem);
   }
 }
 
@@ -2550,7 +2554,7 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     overflow-y: auto;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
-    padding: 0.65rem 0.85rem 0.75rem;
+    padding: 0.65rem 0.85rem 1.25rem;
     margin-top: 0;
     border-top: 0;
     animation: mPaneIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -3183,10 +3187,13 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     width: 0.95rem;
     height: 0.95rem;
   }
+  html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form {
+    padding-bottom: 1.25rem;
+  }
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.38rem;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions button[type="submit"] {
     grid-column: 1 / -1;
@@ -3194,10 +3201,17 @@ html[data-theme="dossier"] .cloth-foot a:hover {
     min-height: 2.5rem;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions .btn.ghost {
+    grid-column: 1 / -1;
     justify-content: center;
     min-height: 2.35rem;
-    font-size: 0.72rem;
-    padding: 0.4rem 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.45rem 0.75rem;
+  }
+  html[data-theme="dossier"][data-mobile-deck="true"] #open-account .form-actions .status {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
   html[data-theme="dossier"][data-mobile-deck="true"] #open-account .contacts {
     padding: 0.72rem 0.8rem;
