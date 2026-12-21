@@ -376,6 +376,7 @@
   const syncExpandAllBtn = () => {
     if (!toggleAllSkillsBtn) return;
     const visible = skillGroups.filter(g => !g.hidden);
+    toggleAllSkillsBtn.hidden = visible.length <= 1;
     const allOpen = visible.length > 0 && visible.every(isDetailsOpen);
     toggleAllSkillsBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
     toggleAllSkillsBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
@@ -801,6 +802,31 @@ Reply to: ${fields.reply.value.trim()}`;
     nav4: 'Stack',
     nav5: 'Contact'
   };
+  const mobileAcctLabels = {
+    'acct-3': 'SaaS & AI',
+    'acct-4': 'Systems',
+    'acct-5': 'Client'
+  };
+  const mobileSkillLabels = {
+    all: 'All',
+    core: 'Backend',
+    integrations: 'AI & Pay',
+    infra: 'Infra'
+  };
+  const desktopSkillLabels = {
+    all: 'All',
+    core: 'Backend & DB',
+    integrations: 'Payments & AI',
+    infra: 'Frontend & Infra'
+  };
+  const mobileSideLabels = {
+    dr: 'Constraints',
+    cr: 'Architecture'
+  };
+  const desktopSideLabels = {
+    dr: 'Constraints & Scope',
+    cr: 'Architecture & Delivery'
+  };
 
   const syncMobileNavLabels = mobile => {
     $$('.index .nav-label[data-copy]').forEach(el => {
@@ -808,7 +834,45 @@ Reply to: ${fields.reply.value.trim()}`;
       const val = mobile ? mobileNavLabels[key] : themePack[key];
       if (val !== undefined) el.textContent = val;
     });
+    acctFilterBtns.forEach(btn => {
+      const target = btn.dataset.acctFilter;
+      if (target === 'pipeline' || target === 'all') return;
+      const key = btn.dataset.copy;
+      const val = mobile ? mobileAcctLabels[target] : themePack[key];
+      if (val !== undefined) btn.textContent = val;
+    });
+    skillFilterBtns.forEach(btn => {
+      const cat = btn.dataset.skillFilter;
+      const val = mobile ? mobileSkillLabels[cat] : desktopSkillLabels[cat];
+      if (val !== undefined) btn.textContent = val;
+    });
+    $$('[data-m-side-btn]').forEach(btn => {
+      const side = btn.dataset.mSideBtn;
+      const val = mobile ? mobileSideLabels[side] : desktopSideLabels[side];
+      if (val !== undefined) btn.textContent = val;
+    });
   };
+
+  const mDirectCopyBtn = $('#m-direct-copy');
+  if (mDirectCopyBtn) {
+    mDirectCopyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.email);
+        mDirectCopyBtn.textContent = 'Copied';
+        showToast({
+          type: 'info',
+          title: 'Email copied',
+          message: CONFIG.email
+        });
+      } catch {
+        mDirectCopyBtn.textContent = 'Failed';
+      }
+      clearTimeout(mDirectCopyBtn._timer);
+      mDirectCopyBtn._timer = setTimeout(() => {
+        mDirectCopyBtn.textContent = 'Copy';
+      }, 2200);
+    });
+  }
 
   const setAccountSide = (article, side) => {
     if (!article) return;
