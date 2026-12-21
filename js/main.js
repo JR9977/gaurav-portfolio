@@ -604,7 +604,7 @@
     const compose = () => {
       const kind = new FormData(form).get('kind') || 'a hello';
       const body =
-`Hello Gaurav,
+        `Hello Gaurav,
 
 I'm writing about ${kind}.
 
@@ -946,5 +946,90 @@ Reply to: ${fields.reply.value.trim()}`;
         panel.inert = !next;
       });
     });
+  });
+
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+
+  const trackEvent = name => window.clarity('event', name);
+
+  const utmParams = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'ref'].forEach(key => {
+    const val = utmParams.get(key);
+    if (val) window.clarity('set', key, val.slice(0, 64));
+  });
+
+  let lastTrackedView = location.pathname + location.hash;
+  const trackVirtualView = () => {
+    const current = location.pathname + location.hash;
+    if (current === lastTrackedView) return;
+    lastTrackedView = current;
+    window.va('pageview', { url: location.href });
+    window.clarity('set', 'section', location.hash || '#opening');
+  };
+
+  const origReplaceState = history.replaceState.bind(history);
+  history.replaceState = (...args) => {
+    origReplaceState(...args);
+    trackVirtualView();
+  };
+  addEventListener('hashchange', trackVirtualView);
+
+  if ('IntersectionObserver' in window) {
+    const seenSections = new Set();
+    const secObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        if (entry.isIntersecting && id && !seenSections.has(id)) {
+          seenSections.add(id);
+          window.clarity('set', 'max_section', id);
+          trackEvent(`section_view_${id}`);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    $$('section[id]').forEach(sec => secObserver.observe(sec));
+  }
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (link) {
+      const href = link.getAttribute('href') || '';
+      if (link.id === 'hero-cv' || link.id === 'c-cv' || href.includes('drive.google.com') || href.endsWith('.pdf')) {
+        trackEvent('click_cv_resume');
+      } else if (link.id === 'c-linkedin' || href.includes('linkedin.com')) {
+        trackEvent('click_linkedin');
+      } else if (link.id === 'hero-email' || link.id === 'c-email' || href.startsWith('mailto:')) {
+        trackEvent('click_email');
+      }
+    }
+
+    if (e.target.closest('#hero-copy')) trackEvent('copy_hero_email');
+    if (e.target.closest('#copy')) trackEvent('copy_contact_message');
+    if (e.target.closest('#open-arch-drawer')) trackEvent('open_architecture_drawer');
+    if (e.target.closest('#m-print-btn')) trackEvent('click_save_pdf');
+
+    const filterBtn = e.target.closest('[data-acct-filter]');
+    if (filterBtn) trackEvent(`filter_project_${filterBtn.dataset.acctFilter}`);
+
+    const acctToggle = e.target.closest('.acct-toggle');
+    if (acctToggle) {
+      const articleId = acctToggle.closest('article')?.id || 'project';
+      trackEvent(`toggle_${articleId}`);
+    }
+
+    const stageNode = e.target.closest('[data-stage]');
+    if (stageNode) trackEvent(`arch_stage_${stageNode.dataset.stage}`);
+  });
+
+  if (form) {
+    form.addEventListener('submit', () => trackEvent('submit_contact_form'));
+  }
+
+  addEventListener('beforeprint', () => trackEvent('print_save_pdf'));
+  addEventListener('error', e => {
+    if (e?.message) window.clarity('set', 'last_error', String(e.message).slice(0, 100));
+    trackEvent('js_error');
   });
 })();
