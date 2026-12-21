@@ -5,7 +5,8 @@
     theme: 'dossier',
     email: 'gaurav.ghoghari@hotmail.com',
     linkedin: 'https://www.linkedin.com/in/gaurav-ghoghari',
-    cv: 'https://drive.google.com/file/d/1mmVHmPw_fAtRwGSetImnsphO8V_LpX9Q/view?usp=sharing'
+    cv: 'https://drive.google.com/file/d/1mmVHmPw_fAtRwGSetImnsphO8V_LpX9Q/view?usp=sharing',
+    web3formsKey: 'be489783-0143-432e-b403-a4670d12049a'
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -565,6 +566,40 @@
   const statusEl = $('#status');
   const say = msg => { if (statusEl) statusEl.textContent = msg; };
 
+  let toastRegion = null;
+  const TOAST_ICONS = {
+    success: '<svg class="toast-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.8-5"/></svg>',
+    error: '<svg class="toast-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 13.8h.01"/></svg>',
+    info: '<svg class="toast-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg>'
+  };
+
+  const showToast = ({ type = 'info', title, message, duration = 5000 }) => {
+    if (!toastRegion) {
+      toastRegion = document.createElement('div');
+      toastRegion.className = 'toast-region';
+      toastRegion.setAttribute('aria-live', 'polite');
+      toastRegion.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toastRegion);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.innerHTML = `${TOAST_ICONS[type] || TOAST_ICONS.info}<div class="toast-body"><div class="toast-title"></div><div class="toast-msg"></div></div><button class="toast-close" type="button" aria-label="Dismiss notification">&times;</button>`;
+    toast.querySelector('.toast-title').textContent = title;
+    toast.querySelector('.toast-msg').textContent = message;
+
+    const dismiss = () => {
+      toast.classList.remove('is-visible');
+      setTimeout(() => toast.remove(), 240);
+    };
+
+    toast.querySelector('.toast-close').addEventListener('click', dismiss);
+    toastRegion.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    if (duration > 0) setTimeout(dismiss, duration);
+  };
+
   if (form) {
     const fields = {
       name: $('#f-name'),
@@ -615,12 +650,65 @@ Reply to: ${fields.reply.value.trim()}`;
       return { subject: `Portfolio: ${kind}`, body };
     };
 
-    form.addEventListener('submit', e => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn?.querySelector('[data-copy="submitBtn"]');
+
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validate()) { say(''); return; }
       const { subject, body } = compose();
-      say('Opening your email app. If nothing opens, use Copy as text.');
-      location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const kind = new FormData(form).get('kind') || 'a hello';
+      const origText = submitLabel ? submitLabel.textContent : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+      }
+      if (submitLabel) submitLabel.textContent = 'Sending…';
+      say('Sending your message…');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: CONFIG.web3formsKey,
+            subject,
+            from_name: 'Gaurav Portfolio',
+            name: fields.name.value.trim(),
+            reply_to: fields.reply.value.trim(),
+            kind,
+            message: fields.msg.value.trim()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed');
+
+        form.reset();
+        Object.values(fields).forEach(el => el && el.setAttribute('aria-invalid', 'false'));
+        say('Message sent. Thank you!');
+        showToast({
+          type: 'success',
+          title: 'Message sent',
+          message: 'Thanks for reaching out — I will get back to you shortly.'
+        });
+        if (window.clarity) window.clarity('event', 'submit_contact_form_success');
+      } catch {
+        say('Could not send directly. Opening your email app…');
+        showToast({
+          type: 'error',
+          title: 'Direct send failed',
+          message: 'Opening your email app as fallback, or use Copy as text.'
+        });
+        if (window.clarity) window.clarity('event', 'submit_contact_form_error');
+        location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.setAttribute('aria-busy', 'false');
+        }
+        if (submitLabel && origText) submitLabel.textContent = origText;
+      }
     });
 
     const copyBtn = $('#copy');
@@ -632,6 +720,11 @@ Reply to: ${fields.reply.value.trim()}`;
         try {
           await navigator.clipboard.writeText(text);
           say('Copied. Paste it into any email.');
+          showToast({
+            type: 'info',
+            title: 'Copied to clipboard',
+            message: 'Formatted inquiry text is ready to paste.'
+          });
         } catch {
           say('Could not copy. Select the text and copy it by hand.');
         }
@@ -652,6 +745,11 @@ Reply to: ${fields.reply.value.trim()}`;
       try {
         await navigator.clipboard.writeText(CONFIG.email);
         if (heroStatus) heroStatus.textContent = 'Email copied ✓';
+        showToast({
+          type: 'info',
+          title: 'Email copied',
+          message: CONFIG.email
+        });
       } catch {
         if (heroStatus) heroStatus.textContent = CONFIG.email;
       }
