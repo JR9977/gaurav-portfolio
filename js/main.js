@@ -69,7 +69,7 @@
       contactLede: 'Send a brief note with your role or project scope. Opens pre-filled in your email app or copies directly.',
       msgLab: 'Project Details',
       submitBtn: 'Send message',
-      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking.',
+      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, privacy-conscious analytics.',
       taccountGuide: '<p><strong>Case study structure:</strong> Each entry separates inherited constraints from delivered architecture and production trade-offs.</p><ul><li><strong>Challenge &amp; Scope:</strong> Technical constraints, third-party integrations, and legacy bottlenecks.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP structure, async workers, APIs, and reliability guarantees.</li><li><strong>Stack:</strong> Production languages, frameworks, queues, and hosting environments.</li></ul>'
     },
     dossier: {
@@ -128,7 +128,7 @@
       contactLede: 'Send a brief note with your role, project scope, or timeline. Opens in your mail client or copies cleanly.',
       msgLab: 'Project Details',
       submitBtn: 'Send message',
-      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking. Press 1–7 to jump sections.',
+      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, privacy-conscious analytics. Press 1–7 to jump sections.',
       taccountGuide: '<p><strong>Case study breakdown:</strong> Each project separates inherited constraints from delivered architecture and reliability trade-offs.</p><ul><li><strong>Constraints &amp; Scope:</strong> Technical bottlenecks, external APIs, and legacy constraints.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP design, Redis/Horizon queues, idempotency, and SQL guarantees.</li><li><strong>Production stack:</strong> Verified languages, databases, and deployment infrastructure.</li></ul>'
     },
     ledger: {
@@ -169,7 +169,10 @@
   const todayEl = $('#today');
   if (todayEl) {
     if ((activeTheme === 'portfolio' || activeTheme === 'dossier') && themePack.openRow1Focus) {
-      todayEl.textContent = themePack.openRow1Focus;
+      const labelEl = document.createElement('span');
+      labelEl.id = 'today';
+      labelEl.textContent = themePack.openRow1Focus;
+      todayEl.replaceWith(labelEl);
     } else {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -214,8 +217,17 @@
     else a.removeAttribute('aria-current');
   });
 
+  const readProgressEl = $('#read-progress');
+  const syncReadProgress = () => {
+    if (!readProgressEl || isMobileDeck()) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    readProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+
   const syncActiveTab = () => {
     if (isMobileDeck() || !sections.length) return;
+    syncReadProgress();
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
       setCurrentTab(sections[sections.length - 1].id);
       return;
@@ -471,12 +483,17 @@
   const pageShell = $('.shell');
   const pageFoot = $('.cloth-foot');
   let lastFocus = null;
+  let pushedDrawerState = false;
 
-  const setDrawer = open => {
+  const setDrawer = (open, fromHistory = false) => {
     if (!drawer) return;
     clearTimeout(drawer._lockTimer);
     if (open) {
       lastFocus = document.activeElement;
+      if (!fromHistory) {
+        history.pushState({ archDrawer: true }, '', '#arch-drawer');
+        pushedDrawerState = true;
+      }
       const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
       document.body.style.paddingRight = sbw ? `${sbw}px` : '';
       document.documentElement.style.overflow = 'hidden';
@@ -512,6 +529,12 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     drawer.inert = true;
+    if (!fromHistory && pushedDrawerState) {
+      pushedDrawerState = false;
+      history.back();
+    } else if (fromHistory) {
+      pushedDrawerState = false;
+    }
     const unlock = () => {
       clearTimeout(drawer._lockTimer);
       if (drawer.classList.contains('is-open')) return;
@@ -541,9 +564,41 @@
     });
   }
 
+  addEventListener('popstate', () => {
+    if (!drawer) return;
+    const isOpen = drawer.classList.contains('is-open');
+    if (location.hash === '#arch-drawer' && !isOpen) {
+      setDrawer(true, true);
+    } else if (location.hash !== '#arch-drawer' && isOpen) {
+      setDrawer(false, true);
+    }
+  });
+
+  if (drawer && location.hash === '#arch-drawer') {
+    setDrawer(true, true);
+  }
+
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
-      setDrawer(false);
+    if (drawer && drawer.classList.contains('is-open')) {
+      if (e.key === 'Escape') {
+        setDrawer(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
+          .filter(el => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -619,15 +674,28 @@
       msg: 'Write a line about the work, even a short one.'
     };
 
+    const isValidReply = value => {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      const digits = value.replace(/\D/g, '');
+      const phoneOk = /^[+\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+      return emailOk || phoneOk;
+    };
+
     const validate = () => {
       let firstInvalid = null;
       Object.entries(fields).forEach(([key, el]) => {
         if (!el) return;
-        const missing = !el.value.trim();
+        const val = el.value.trim();
+        let message = '';
+        if (!val) {
+          message = errors[key];
+        } else if (key === 'reply' && !isValidReply(val)) {
+          message = 'Enter a valid email address or phone number (7+ digits).';
+        }
         const errEl = $(`#e-${key}`);
-        if (errEl) errEl.textContent = missing ? errors[key] : '';
-        el.setAttribute('aria-invalid', missing ? 'true' : 'false');
-        if (missing && !firstInvalid) firstInvalid = el;
+        if (errEl) errEl.textContent = message;
+        el.setAttribute('aria-invalid', message ? 'true' : 'false');
+        if (message && !firstInvalid) firstInvalid = el;
       });
       if (firstInvalid) firstInvalid.focus();
       return !firstInvalid;
@@ -636,7 +704,9 @@
     Object.values(fields).forEach(el => {
       if (!el) return;
       el.addEventListener('input', () => {
-        if (!el.value.trim()) return;
+        const val = el.value.trim();
+        if (!val) return;
+        if (el.name === 'reply' && !isValidReply(val)) return;
         const errEl = $(`#e-${el.name}`);
         if (errEl) errEl.textContent = '';
         el.setAttribute('aria-invalid', 'false');
@@ -663,6 +733,7 @@ Reply to: ${fields.reply.value.trim()}`;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validate()) { say(''); return; }
+      trackEvent('submit_contact_form');
       const { subject, body } = compose();
       const kind = new FormData(form).get('kind') || 'a hello';
       const origText = submitLabel ? submitLabel.textContent : '';
@@ -770,6 +841,11 @@ Reply to: ${fields.reply.value.trim()}`;
         });
       } catch {
         if (heroStatus) heroStatus.textContent = CONFIG.email;
+        showToast({
+          type: 'error',
+          title: 'Could not copy email',
+          message: `Copy manually: ${CONFIG.email}`
+        });
       }
       clearTimeout(heroCopyBtn._timer);
       heroCopyBtn._timer = setTimeout(() => {
@@ -978,11 +1054,17 @@ Reply to: ${fields.reply.value.trim()}`;
       mobileDeckActive = true;
       setMobileRole(0);
       accountArticles.forEach(a => setAccountSide(a, 'dr'));
-      applyAccountFilter('acct-3');
-      applySkillFilter('core');
+      const currentAcctFilter = accountsSection?.dataset.mAcct;
+      if (!currentAcctFilter || currentAcctFilter === 'all') {
+        applyAccountFilter('acct-3');
+      }
+      const activeSkillBtn = skillFilterBtns.find(b => b.classList.contains('is-active'));
+      if (!activeSkillBtn || activeSkillBtn.dataset.skillFilter === 'all') {
+        applySkillFilter('core');
+      }
       setMobileContactTab('form');
       const hashTarget = location.hash.slice(1) || 'opening';
-      setMobilePane(hashTarget);
+      setMobilePane(hashTarget === 'arch-drawer' ? 'accounts' : hashTarget);
       return;
     }
     delete document.documentElement.dataset.mobileDeck;
@@ -991,9 +1073,10 @@ Reply to: ${fields.reply.value.trim()}`;
     mobileDeckActive = false;
     sections.forEach(sec => sec.classList.remove('is-m-active'));
     journalRows.forEach(row => row.classList.remove('m-role-active'));
-    applyAccountFilter('all');
+    if (accountsSection?.dataset.mAcct === 'pipeline') {
+      applyAccountFilter('all');
+    }
     if (window.innerWidth > 820) setAccountOpen($('#acct-3'), true);
-    applySkillFilter('all');
     syncActiveTab();
   };
 
@@ -1213,10 +1296,6 @@ Reply to: ${fields.reply.value.trim()}`;
     const stageNode = e.target.closest('[data-stage]');
     if (stageNode) trackEvent(`arch_stage_${stageNode.dataset.stage}`);
   });
-
-  if (form) {
-    form.addEventListener('submit', () => trackEvent('submit_contact_form'));
-  }
 
   addEventListener('beforeprint', () => trackEvent('print_save_pdf'));
   addEventListener('error', e => {
