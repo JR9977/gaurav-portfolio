@@ -169,7 +169,10 @@
   const todayEl = $('#today');
   if (todayEl) {
     if ((activeTheme === 'portfolio' || activeTheme === 'dossier') && themePack.openRow1Focus) {
-      todayEl.textContent = themePack.openRow1Focus;
+      const labelEl = document.createElement('span');
+      labelEl.id = 'today';
+      labelEl.textContent = themePack.openRow1Focus;
+      todayEl.replaceWith(labelEl);
     } else {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -214,8 +217,17 @@
     else a.removeAttribute('aria-current');
   });
 
+  const readProgressEl = $('#read-progress');
+  const syncReadProgress = () => {
+    if (!readProgressEl || isMobileDeck()) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    readProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+
   const syncActiveTab = () => {
     if (isMobileDeck() || !sections.length) return;
+    syncReadProgress();
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
       setCurrentTab(sections[sections.length - 1].id);
       return;
@@ -470,12 +482,17 @@
   const pageShell = $('.shell');
   const pageFoot = $('.cloth-foot');
   let lastFocus = null;
+  let pushedDrawerState = false;
 
-  const setDrawer = open => {
+  const setDrawer = (open, fromHistory = false) => {
     if (!drawer) return;
     clearTimeout(drawer._lockTimer);
     if (open) {
       lastFocus = document.activeElement;
+      if (!fromHistory) {
+        history.pushState({ archDrawer: true }, '', '#arch-drawer');
+        pushedDrawerState = true;
+      }
       const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
       document.body.style.paddingRight = sbw ? `${sbw}px` : '';
       document.documentElement.style.overflow = 'hidden';
@@ -511,6 +528,14 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     drawer.inert = true;
+    if (!fromHistory && pushedDrawerState) {
+      pushedDrawerState = false;
+      history.back();
+    } else if (fromHistory) {
+      pushedDrawerState = false;
+    } else if (location.hash === '#arch-drawer') {
+      history.replaceState(null, '', isMobileDeck() ? '#accounts' : location.pathname + location.search);
+    }
     const unlock = () => {
       clearTimeout(drawer._lockTimer);
       if (drawer.classList.contains('is-open')) return;
@@ -540,9 +565,43 @@
     });
   }
 
+  addEventListener('popstate', () => {
+    if (!drawer) return;
+    const isOpen = drawer.classList.contains('is-open');
+    if (location.hash === '#arch-drawer' && !isOpen) {
+      if (isMobileDeck()) setMobilePane('accounts');
+      setDrawer(true, true);
+    } else if (location.hash !== '#arch-drawer' && isOpen) {
+      setDrawer(false, true);
+    }
+  });
+
+  if (drawer && location.hash === '#arch-drawer') {
+    if (isMobileDeck()) setMobilePane('accounts');
+    setDrawer(true, true);
+  }
+
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
-      setDrawer(false);
+    if (drawer && drawer.classList.contains('is-open')) {
+      if (e.key === 'Escape') {
+        setDrawer(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
+          .filter(el => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -618,15 +677,28 @@
       msg: 'Write a line about the work, even a short one.'
     };
 
+    const isValidReply = value => {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      const digits = value.replace(/\D/g, '');
+      const phoneOk = /^[+\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+      return emailOk || phoneOk;
+    };
+
     const validate = () => {
       let firstInvalid = null;
       Object.entries(fields).forEach(([key, el]) => {
         if (!el) return;
-        const missing = !el.value.trim();
+        const val = el.value.trim();
+        let message = '';
+        if (!val) {
+          message = errors[key];
+        } else if (key === 'reply' && !isValidReply(val)) {
+          message = 'Enter a valid email address or phone number (7+ digits).';
+        }
         const errEl = $(`#e-${key}`);
-        if (errEl) errEl.textContent = missing ? errors[key] : '';
-        el.setAttribute('aria-invalid', missing ? 'true' : 'false');
-        if (missing && !firstInvalid) firstInvalid = el;
+        if (errEl) errEl.textContent = message;
+        el.setAttribute('aria-invalid', message ? 'true' : 'false');
+        if (message && !firstInvalid) firstInvalid = el;
       });
       if (firstInvalid) firstInvalid.focus();
       return !firstInvalid;
@@ -635,7 +707,9 @@
     Object.values(fields).forEach(el => {
       if (!el) return;
       el.addEventListener('input', () => {
-        if (!el.value.trim()) return;
+        const val = el.value.trim();
+        if (!val) return;
+        if (el.name === 'reply' && !isValidReply(val)) return;
         const errEl = $(`#e-${el.name}`);
         if (errEl) errEl.textContent = '';
         el.setAttribute('aria-invalid', 'false');
@@ -662,6 +736,7 @@ Reply to: ${fields.reply.value.trim()}`;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validate()) { say(''); return; }
+      trackEvent('submit_contact_form');
       const { subject, body } = compose();
       const kind = new FormData(form).get('kind') || 'a hello';
       const origText = submitLabel ? submitLabel.textContent : '';
@@ -866,7 +941,9 @@ Reply to: ${fields.reply.value.trim()}`;
 
   function setMobilePane(targetId) {
     let paneId = targetId || 'opening';
-    if (paneId.startsWith('acct-')) {
+    if (paneId === 'arch-drawer') {
+      paneId = 'accounts';
+    } else if (paneId.startsWith('acct-')) {
       applyAccountFilter(paneId);
       paneId = 'accounts';
     } else if (paneId === 'education') {
@@ -1158,10 +1235,6 @@ Reply to: ${fields.reply.value.trim()}`;
     const stageNode = e.target.closest('[data-stage]');
     if (stageNode) trackEvent(`arch_stage_${stageNode.dataset.stage}`);
   });
-
-  if (form) {
-    form.addEventListener('submit', () => trackEvent('submit_contact_form'));
-  }
 
   addEventListener('beforeprint', () => trackEvent('print_save_pdf'));
   addEventListener('error', e => {

@@ -1082,12 +1082,16 @@ html:not(.js) .info-panel { grid-template-rows: 1fr; visibility: visible; }
   transition: none;
 }
 
+.read-progress { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-post], .js [data-post].is-in { opacity: 1; transform: none; transition: none; }
   .js tr[data-post]::after { transform: none; }
   .account:target { animation: none; background: var(--red-soft); }
-  .index a, .btn, a.folio, .btn svg, .info-btn, .acct-toggle, .filter-btn, .opts label, .field input[type=text], .field textarea, .opts input::before, .info-panel, .acct-body, .detail-panel, .drawer-backdrop, .drawer-sheet, .row-more summary::before { transition: none; }
+  .index a, .btn, .btn-cv, .btn-cv svg, .bp-node, a.folio, .btn svg, .info-btn, .acct-toggle, .filter-btn, .opts label, .field input[type=text], .field textarea, .opts input::before, .info-panel, .acct-body, .detail-panel, .drawer-backdrop, .drawer-sheet, .row-more summary::before { transition: none; }
+  .btn:active, .btn-cv:active, .bp-node:active, .acct-toggle:active, .info-btn:active { transform: none !important; }
+  .read-progress { display: none !important; }
 }
 
 @media (max-width: 1100px) {
@@ -1232,6 +1236,25 @@ html[data-theme="dossier"] {
   --grid-major: 112px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="dossier"] .read-progress {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 55;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html[data-theme="dossier"][data-mobile-deck="true"] .read-progress {
+  display: none;
 }
 
 html[data-theme="dossier"] body {

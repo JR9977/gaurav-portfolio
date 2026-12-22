@@ -16,7 +16,7 @@
   }
   .js [data-post], .is-static.js [data-post] { opacity: 1 !important; transform: none !important; }
   .js tr[data-post]::after { transform: none !important; }
-  .index, .spine, .skip, .m-bar, .guide-bar, .lede-row, .acct-toolbar, .acct-toggle, .acct-chips, .arch-cta, .form, .form-actions, .carry-row .info-btn, .action-row, .cloth-foot, .row-more summary, .page .lede, .journal-table .sub, .sg-chips, .screen-only, #close-arch-drawer, .arch-stage-detail { display: none !important; }
+  .index, .spine, .skip, .read-progress, .m-bar, .guide-bar, .lede-row, .acct-toolbar, .acct-toggle, .acct-chips, .arch-cta, .form, .form-actions, .carry-row .info-btn, .action-row, .cloth-foot, .row-more summary, .page .lede, .journal-table .sub, .sg-chips, .screen-only, #close-arch-drawer, .arch-stage-detail { display: none !important; }
   .account[hidden], .skill-group[hidden] { display: block !important; }
   .print-meta { display: block !important; margin-top: 0.35rem; font: 500 8.5pt/1.45 var(--text); color: var(--ink-2); white-space: nowrap; }
   .print-meta a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--red-soft); }

@@ -8,11 +8,11 @@
   const reduced = () => reducedQuery.matches || isStatic;
 
   const NODES = [
-    { id: 'opening', n: '01', label: 'About', ux: 0, uy: -1, size: 70, fd: 7.2, fo: -1.2, fx: 3, fy: -6 },
-    { id: 'journal', n: '02', label: 'Career', ux: 0.951, uy: -0.309, size: 66, fd: 8.6, fo: -3.4, fx: -4, fy: 5 },
-    { id: 'accounts', n: '03', label: 'Projects', ux: 0.588, uy: 0.809, size: 72, fd: 6.8, fo: -5.1, fx: 3, fy: 6 },
-    { id: 'balance', n: '04', label: 'Stack', ux: -0.588, uy: 0.809, size: 66, fd: 9.2, fo: -2.2, fx: -3, fy: -5 },
-    { id: 'open-account', n: '05', label: 'Contact', ux: -0.951, uy: -0.309, size: 70, fd: 7.9, fo: -6.3, fx: 4, fy: 5 }
+    { id: 'opening', n: '01', label: 'About', ux: 0, uy: -1, size: 60, fd: 7.2, fo: -1.2, fx: 2, fy: -4 },
+    { id: 'journal', n: '02', label: 'Career', ux: 0.951, uy: -0.309, size: 60, fd: 8.6, fo: -3.4, fx: -2, fy: 3 },
+    { id: 'accounts', n: '03', label: 'Projects', ux: 0.588, uy: 0.809, size: 60, fd: 6.8, fo: -5.1, fx: 2, fy: 4 },
+    { id: 'balance', n: '04', label: 'Stack', ux: -0.588, uy: 0.809, size: 60, fd: 9.2, fo: -2.2, fx: -2, fy: -3 },
+    { id: 'open-account', n: '05', label: 'Contact', ux: -0.951, uy: -0.309, size: 60, fd: 7.9, fo: -6.3, fx: 2, fy: 3 }
   ];
 
   const paneToNode = id => {
@@ -188,6 +188,7 @@
       updateCount();
       setState('opening');
       const finish = () => {
+        if (state !== 'opening') return;
         stopAnim();
         setState('pane');
         focusPane();
