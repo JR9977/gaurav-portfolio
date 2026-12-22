@@ -69,7 +69,7 @@
       contactLede: 'Send a brief note with your role or project scope. Opens pre-filled in your email app or copies directly.',
       msgLab: 'Project Details',
       submitBtn: 'Send message',
-      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking.',
+      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, privacy-conscious analytics.',
       taccountGuide: '<p><strong>Case study structure:</strong> Each entry separates inherited constraints from delivered architecture and production trade-offs.</p><ul><li><strong>Challenge &amp; Scope:</strong> Technical constraints, third-party integrations, and legacy bottlenecks.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP structure, async workers, APIs, and reliability guarantees.</li><li><strong>Stack:</strong> Production languages, frameworks, queues, and hosting environments.</li></ul>'
     },
     dossier: {
@@ -128,7 +128,7 @@
       contactLede: 'Send a brief note with your role, project scope, or timeline. Opens in your mail client or copies cleanly.',
       msgLab: 'Project Details',
       submitBtn: 'Send message',
-      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, no tracking. Press 1–7 to jump sections.',
+      footNote: 'Hand-built with semantic HTML, CSS, and vanilla JavaScript. No frameworks, privacy-conscious analytics. Press 1–7 to jump sections.',
       taccountGuide: '<p><strong>Case study breakdown:</strong> Each project separates inherited constraints from delivered architecture and reliability trade-offs.</p><ul><li><strong>Constraints &amp; Scope:</strong> Technical bottlenecks, external APIs, and legacy constraints.</li><li><strong>Architecture &amp; Delivery:</strong> Modular Laravel/PHP design, Redis/Horizon queues, idempotency, and SQL guarantees.</li><li><strong>Production stack:</strong> Verified languages, databases, and deployment infrastructure.</li></ul>'
     },
     ledger: {
@@ -1066,6 +1066,15 @@ Reply to: ${fields.reply.value.trim()}`;
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.protocol.startsWith('http')) {
+    ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'].forEach(src => {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = src;
+      document.head.appendChild(s);
+    });
+  }
 
   const trackEvent = name => window.clarity('event', name);
 

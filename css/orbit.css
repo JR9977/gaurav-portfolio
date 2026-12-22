@@ -85,8 +85,10 @@
   .orbit-stage {
     position: absolute;
     inset: 0;
-    --rx: min(37vw, 156px);
-    --ry: min(calc(var(--rx) * 1.5), 29dvh);
+    --r: min(37vw, 158px, 24vh);
+    --r: min(37vw, 158px, 24dvh);
+    --rx: var(--r);
+    --ry: var(--r);
     --cy: 47%;
   }
 
@@ -94,13 +96,13 @@
     position: absolute;
     left: 50%;
     top: var(--cy);
-    width: calc(var(--rx) * 2.04);
-    height: calc(var(--ry) * 2.027);
+    width: calc(var(--r) * 2.04);
+    height: calc(var(--r) * 2.04);
     translate: -50% -50%;
     overflow: visible;
     pointer-events: none;
   }
-  .orbit-ring ellipse {
+  .orbit-ring circle.track {
     fill: none;
     stroke: var(--o-line-2);
     stroke-width: 1;

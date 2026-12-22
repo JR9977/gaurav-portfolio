@@ -1,13 +1,3 @@
-/*
- * Orbit — mobile-only navigation layer (<= 640px).
- *
- * Builds a full-screen "orbit" home (name in the centre, five floating nodes),
- * and opens the existing mobile panes from it with a radial reveal.
- * It never touches desktop / tablet: it only mounts while the viewport matches
- * (max-width: 640px) and removes itself completely when the viewport grows.
- * Pane switching is delegated to the existing deck (it clicks the hidden
- * `.index` links), so all existing behaviour and analytics keep working.
- */
 (() => {
   'use strict';
 
@@ -25,7 +15,6 @@
     { id: 'open-account', n: '05', label: 'Contact', ux: -0.951, uy: -0.309, size: 70, fd: 7.9, fo: -6.3, fx: 4, fy: 5 }
   ];
 
-  // Which node a pane id belongs to (folio links can land on sub-panes).
   const paneToNode = id => {
     if (!id) return 'opening';
     if (id === 'education') return 'open-account';
@@ -103,9 +92,9 @@
         <span>Surat · IN</span>
       </div>
       <div class="orbit-stage">
-        <svg class="orbit-ring" viewBox="-102 -152 204 304" preserveAspectRatio="none" aria-hidden="true">
-          <ellipse cx="0" cy="0" rx="100" ry="150"/>
-          <circle class="sat" r="2.4"><animateMotion dur="64s" repeatCount="indefinite" path="M0,-150 A100,150 0 1,1 0,150 A100,150 0 1,1 0,-150"/></circle>
+        <svg class="orbit-ring" viewBox="-102 -102 204 204" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <circle class="track" cx="0" cy="0" r="100"/>
+          <circle class="sat" r="2.4"><animateMotion dur="64s" repeatCount="indefinite" path="M0,-100 A100,100 0 1,1 0,100 A100,100 0 1,1 0,-100"/></circle>
         </svg>
         <div class="orbit-core" role="group" aria-label="Gaurav Ghoghari, PHP and Laravel backend engineer" translate="no">
           <p class="orbit-first">Gaurav</p>
@@ -238,7 +227,6 @@
     return runReveal(c.x, c.y, radiusFor(c.x, c.y), 0, 460).then(finish);
   };
 
-  // In-app back button: animate home first, then pop the history entry silently.
   const backFromUi = () => {
     goHome({ animate: true }).then(() => {
       if (pushed) {
@@ -280,7 +268,6 @@
     document.querySelectorAll('.orbit-back, .orbit-count').forEach(n => n.remove());
   };
 
-  // Gentle parallax: the node field leans a few px away from the finger.
   const tick = () => {
     raf = 0;
     tilt.x += (tilt.tx - tilt.x) * 0.12;
@@ -392,7 +379,7 @@
 
   const sync = () => {
     if (mq.matches) {
-      // main.js flips data-mobile-deck in its own listener; wait one frame.
+
       requestAnimationFrame(mount);
     } else {
       unmount();
