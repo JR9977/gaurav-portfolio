@@ -47,9 +47,11 @@ The default **Spec Pad** (`dossier`) layout pairs an engineering graph-pad aesth
 gaurav-portfolio/
 ├── index.html          # Semantic HTML, Open Graph metadata & JSON-LD @graph schema
 ├── css/
-│   └── main.css        # Spec Pad, Editorial, and Ledger themes, responsive & A4 print CSS
+│   ├── main.css        # Spec Pad, Editorial, and Ledger themes, responsive & A4 print CSS
+│   └── orbit.css       # Phone-only (<= 640px) Orbit navigation + restyled panes
 ├── js/
-│   └── main.js         # Config, interactive architecture flow, modal, filters, validation
+│   ├── main.js         # Config, interactive architecture flow, modal, filters, validation
+│   └── orbit.js        # Phone-only Orbit home; mounts at <= 640px and unmounts above it
 ├── assets/
 │   ├── favicon.svg     # Custom SVG favicon
 │   ├── og-preview.png  # 1200×630 social share card

@@ -231,3 +231,12 @@ Each field is a ruled line with a madder label. Radios are square with a filled 
 ## Editorial Mode (`CONFIG.theme = 'portfolio'`)
 
 In addition to the default Gujarati Bahi-Khata ledger theme (`?theme=ledger`), a single config switch in `js/main.js` renders an unboxed architectural engineering monograph (`#ffffff` ground, `#111316` carbon ink, `#0c5449` Oxford Pine links/focus rings) set in **Newsreader** (display headings), **IBM Plex Sans** (body and UI controls), and **IBM Plex Mono** (tabular durations, dates, and technical specifications).
+
+## Mobile Orbit (phones, `max-width: 640px`)
+
+Phones get a separate navigation model; tablet, laptop and desktop are untouched. It lives in `css/orbit.css` and `js/orbit.js`, is loaded with `media="screen and (max-width: 640px), print"`, and every rule is scoped to `html[data-orbit]`, which `orbit.js` sets only while it is mounted on a phone-width viewport. It removes itself completely when the viewport grows past 640px.
+
+- **Home:** the drafting-mat dark ground (`--cloth`), the name set in Newsreader at the centre, and five floating nodes (About, Career, Projects, Stack, Contact) on a dashed elliptical orbit. A small vermilion satellite travels the orbit. Quick links (CV, Email, LinkedIn) sit at the bottom. Nothing else is shown.
+- **Open / close:** tapping a node plays that node's own gesture (About: sonar ping; Career: entries posted one by one; Projects: a request travelling the pipeline; Stack: layers fan apart; Contact: the envelope opens), then the pane is revealed with a circular clip-path growing from the node. The back control reverses it. The browser Back button also returns to the map (a history entry is pushed per pane).
+- **Panes:** the existing deck panes are reused (orbit.js clicks the hidden `.index` links), restyled for air: paper ground without the grid, Newsreader titles, hairline rules instead of boxes, pill controls, 44px minimum targets.
+- **Rules:** keep orbit rules inside `html[data-orbit]`; never edit the desktop rules for a mobile change. Motion respects `prefers-reduced-motion` and `?static`.
