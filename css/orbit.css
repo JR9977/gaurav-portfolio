@@ -19,6 +19,15 @@
 
   html:not([data-orbit]) .orbit { display: none; }
 
+  html[data-orbit="home"],
+  html[data-orbit="home"] body {
+    background: #171b20 !important;
+  }
+  html[data-orbit="home"] .shell,
+  html[data-orbit="home"] .cloth-foot {
+    visibility: hidden !important;
+  }
+
   
   .orbit {
     position: fixed;
